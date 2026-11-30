@@ -124,3 +124,14 @@ test('réessai : respecte Retry-After, sinon double le délai jusqu’à 30 s', 
   assert.equal(retryDelay(6, '', 0), 30000, 'plafonné à 30 s')
   assert.equal(retryDelay(2, 'abc', 0), 4000, 'Retry-After illisible : délai par défaut')
 })
+
+test('dossiers : ~/.config/ada, avec repli sur l’ancien glm-ada tant que le nouveau n’existe pas', async () => {
+  const { configFolder, stateFolder } = await import('./app-folders.mjs')
+  const home = mkdtempSync(join(tmpdir(), 'ada-home-'))
+  assert.equal(configFolder(home), join(home, '.config', 'ada'))
+  mkdirSync(join(home, '.config', 'glm-ada'), { recursive: true })
+  assert.equal(configFolder(home), join(home, '.config', 'glm-ada'))
+  mkdirSync(join(home, '.config', 'ada'), { recursive: true })
+  assert.equal(configFolder(home), join(home, '.config', 'ada'))
+  assert.equal(stateFolder(home), join(home, '.local', 'state', 'ada'))
+})
