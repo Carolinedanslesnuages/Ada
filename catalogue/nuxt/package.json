@@ -23,7 +23,7 @@
   "devDependencies": {
     "@nuxt/test-utils": "4.3.4",
     "@types/jsdom": "30.0.0",
-    "@types/node": "24.19.2",
+    "@types/node": "26.6.6",
     "@vitest/eslint-plugin": "1.6.28",
     "@vue/eslint-config-typescript": "14.9.0",
     "@vue/test-utils": "2.6.0",
