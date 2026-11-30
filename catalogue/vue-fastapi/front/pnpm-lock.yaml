@@ -179,8 +179,8 @@ importers:
   .:
     dependencies:
       '@gouvfr/dsfr':
-        specifier: 1.14.4
-        version: 1.14.4
+        specifier: 1.15.4
+        version: 1.15.4
       '@gouvminint/vue-dsfr':
         specifier: 8.21.0
         version: 8.21.0(@iconify/vue@5.0.5(vue@3.5.45(typescript@6.0.3)))(vue-router@5.5.1(@vue/compiler-sfc@3.5.46)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.45(typescript@6.0.3)))(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))
@@ -656,6 +656,10 @@ packages:
 
   '@gouvfr/dsfr@1.14.4':
     resolution: {integrity: sha512-Ca17apmTyAF2tMFwMcLwQN7fTlbfMFeyYSLUIUmjoSg1XVF4vDDkbvvKBpWJWaoTLDSFZBbvvHzcDyxw9wSkLA==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+
+  '@gouvfr/dsfr@1.15.4':
+    resolution: {integrity: sha512-Yu+4TuR7wBI7bBuPMNH4fstwmMweve+lJhopLkPZJ7i4pygjEtzfq4zaniibH5QNd+xjTWb/fEJiqe8nmYqcxg==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
 
   '@gouvminint/vue-dsfr@8.21.0':
@@ -3330,6 +3334,8 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@gouvfr/dsfr@1.14.4': {}
+
+  '@gouvfr/dsfr@1.15.4': {}
 
   '@gouvminint/vue-dsfr@8.21.0(@iconify/vue@5.0.5(vue@3.5.45(typescript@6.0.3)))(vue-router@5.5.1(@vue/compiler-sfc@3.5.46)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.45(typescript@6.0.3)))(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))':
     dependencies:
