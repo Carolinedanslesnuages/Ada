@@ -18,7 +18,7 @@
     "format": "eslint . --fix"
   },
   "dependencies": {
-    "@gouvfr/dsfr": "1.14.4",
+    "@gouvfr/dsfr": "1.15.4",
     "@gouvfr/dsfr-chart": "2.1.1",
     "@gouvminint/vue-dsfr": "8.21.0",
     "@iconify/vue": "5.0.5",
