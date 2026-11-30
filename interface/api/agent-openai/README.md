@@ -6,7 +6,7 @@ reprend les options de Claude Code qu'ADA utilise et écrit la même sortie `str
 
 ## Configuration (une fois, sur chaque poste)
 
-Créer `~/.config/glm-ada/env` (jamais dans le dépôt, droits `600`) :
+Créer `~/.config/ada/env` (jamais dans le dépôt, droits `600`) :
 
 ```
 OPENAI_BASE_URL=   # adresse de la passerelle, se terminant en général par /v1
@@ -14,7 +14,7 @@ OPENAI_API_KEY=
 OPENAI_MODEL=chat  # nom du modèle côté passerelle
 ```
 
-Créer le lanceur `~/.local/bin/glm-ada` (`chmod +x`), avec le chemin de ce dépôt :
+Créer le lanceur `~/.local/bin/ada-agent` (`chmod +x`), avec le chemin de ce dépôt :
 
 ```sh
 #!/bin/sh
@@ -31,13 +31,13 @@ exec node "/CHEMIN/DU/DEPOT/interface/api/agent-openai/runner.mjs" "$@"
 ### Plusieurs passerelles, plusieurs modèles
 
 `AGENT_MODEL=profil/modèle` choisit la passerelle **et** le modèle. Le profil est un fichier
-`~/.config/glm-ada/<profil>.env` (mêmes lignes que `env`) :
+`~/.config/ada/<profil>.env` (mêmes lignes que `env`) :
 
 | AGENT_MODEL | Passerelle lue | Modèle envoyé |
 |---|---|---|
-| `glm-5` | `~/.config/glm-ada/env` | `glm-5` |
-| `bureau/glm-5` | `~/.config/glm-ada/bureau.env` | `glm-5` |
-| `ollama/qwen3.6:35b` | `~/.config/glm-ada/ollama.env` | `qwen3.6:35b` |
+| `glm-5` | `~/.config/ada/env` | `glm-5` |
+| `bureau/glm-5` | `~/.config/ada/bureau.env` | `glm-5` |
+| `ollama/qwen3.6:35b` | `~/.config/ada/ollama.env` | `qwen3.6:35b` |
 
 Si le préfixe n'est pas un profil existant, tout le texte est le nom du modèle (`meta/llama-3.3-70b`).
 Facultatifs dans un fichier de profil : `OPENAI_TEMPERATURE` et `OPENAI_MAX_TOKENS` (rien n'est envoyé par
@@ -54,10 +54,10 @@ Rien ne doit dépendre d'un poste de travail :
   lanceur dans `~/.local/bin` ni chemin personnel. Node doit être installé dans l'image.
 - **Passerelle** : `OPENAI_BASE_URL`, `OPENAI_API_KEY` et `OPENAI_MODEL` en **variables d'environnement du
   serveur** (secrets du déploiement). ADA les laisse passer jusqu'à l'agent ; l'agent les retire de
-  l'environnement des commandes qu'il lance. Les fichiers `~/.config/glm-ada/` ne servent qu'en local.
+  l'environnement des commandes qu'il lance. Les fichiers `~/.config/ada/` ne servent qu'en local.
 - **Skills** : `AGENT_SKILLS` doit viser des dossiers présents dans l'image (copiés ou clonés à la
   construction), pas des clones dans le dossier personnel de quelqu'un.
-- **Conversations** : l'historique est écrit dans `~/.local/state/glm-ada/sessions/` ; sur un serveur, ce dossier
+- **Conversations** : l'historique est écrit dans `~/.local/state/ada/sessions/` ; sur un serveur, ce dossier
   doit être un volume qui survit aux redémarrages (sinon une conversation reprise repart de zéro).
 
 ## Ce que l'agent fait et ne fait pas
@@ -66,7 +66,7 @@ Rien ne doit dépendre d'un poste de travail :
   `--disallowedTools` comme avec Claude Code (un interdit l'emporte). Hors du projet : refusé.
 - Une commande `Bash` qui enchaîne (`;`, `&&`, `|`), redirige ou substitue (`$(…)`, `` ` ``) est refusée.
 - Il lit `CLAUDE.md` et `AGENTS.md` du projet et propose les skills de `.claude/skills` et `.agents/skills`.
-- Les conversations se reprennent (`--resume`) : l'historique est dans `~/.local/state/glm-ada/sessions/`.
+- Les conversations se reprennent (`--resume`) : l'historique est dans `~/.local/state/ada/sessions/`.
 - Le modèle doit gérer les **appels d'outils** (function calling). Sinon il explique au lieu d'agir.
   Essayé avec Ollama + qwen3.6:35b : fichier créé, test lancé, commandes interdites refusées.
   GLM-4 (9 milliards de paramètres, Ollama) n'appelait aucun outil.

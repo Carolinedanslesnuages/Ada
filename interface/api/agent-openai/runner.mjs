@@ -2,16 +2,17 @@
 // Coding agent for ADA that talks to an OpenAI-compatible gateway (for example the office GLM-5),
 // without Claude Code. It takes the Claude Code options ADA uses (-p, --model, --max-turns,
 // --allowedTools, --disallowedTools, --session-id, --resume…) and writes the same “stream-json” output,
-// so that ADA has nothing to change. Configuration: ~/.config/glm-ada/env (never in the repository).
+// so that ADA has nothing to change. Configuration: ~/.config/ada/env (never in the repository).
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { glob, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
+import { configFolder, stateFolder } from './app-folders.mjs'
 
 const CWD = process.cwd()
 const OUTPUT_LIMIT = 30000
-const CONFIG_DIR = join(homedir(), '.config', 'glm-ada')
+const CONFIG_DIR = configFolder()
 
 // ---------- Arguments ----------
 export function parseArgs(argv) {
@@ -245,8 +246,8 @@ function readEnvFile(file) {
 /**
  * Choice of the model, without restriction: AGENT_MODEL (--model option) can be any name,
  * passed as is to the gateway. “profile/model” also chooses another gateway, described
- * in ~/.config/glm-ada/<profile>.env (e.g. “ollama/qwen3.6:35b”, “bureau/glm-5”). Without a profile,
- * it is ~/.config/glm-ada/env.
+ * in ~/.config/ada/<profile>.env (e.g. “ollama/qwen3.6:35b”, “bureau/glm-5”). Without a profile,
+ * it is ~/.config/ada/env.
  */
 export function resolveModel(requested, configDir = CONFIG_DIR) {
   const slash = requested.indexOf('/')
@@ -309,7 +310,7 @@ async function callModel(config, model, messages, tools) {
 }
 
 // ---------- Session ----------
-const sessionFile = (id) => join(homedir(), '.local', 'state', 'glm-ada', 'sessions', `${String(id).replace(/[^\w-]/g, '_')}.json`)
+const sessionFile = (id) => join(stateFolder(), 'sessions', `${String(id).replace(/[^\w-]/g, '_')}.json`)
 
 async function systemPrompt() {
   const skills = await skillList()
@@ -336,7 +337,7 @@ const emit = (event) => process.stdout.write(`${JSON.stringify(event)}\n`)
 async function main() {
   const opts = parseArgs(process.argv.slice(2))
   // Gateway imposed by the caller (OPENAI_BASE_URL in the environment: personal model of an ADA user):
-  // no file of ~/.config/glm-ada is read, neither profile nor administrator key, which must never go to
+  // no file of ~/.config/ada is read, neither profile nor administrator key, which must never go to
   // an address chosen by someone else.
   const enforced = Boolean(process.env.OPENAI_BASE_URL)
   const choice = enforced ? { file: null, model: opts.model } : resolveModel(opts.model)
@@ -362,8 +363,8 @@ async function main() {
   emit({ type: 'system', subtype: 'init', cwd: CWD, model, tools: tools.map((tool) => tool.function.name) })
 
   const usage = { inputTokens: 0, outputTokens: 0 }
-  // Debugging (GLM_ADA_DEBUG=1): the whole exchange of this run, in ~/.local/state/glm-ada/runs/ (never the key).
-  const debugFile = process.env.GLM_ADA_DEBUG ? join(homedir(), '.local', 'state', 'glm-ada', 'runs', `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}.json`) : null
+  // Debugging (AGENT_DEBUG=1, formerly GLM_ADA_DEBUG): the whole exchange of this run, in ~/.local/state/ada/runs/ (never the key).
+  const debugFile = process.env.AGENT_DEBUG || process.env.GLM_ADA_DEBUG ? join(stateFolder(), 'runs', `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}.json`) : null
   const save = async () => {
     if (debugFile) {
       await mkdir(dirname(debugFile), { recursive: true })
