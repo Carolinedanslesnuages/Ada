@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { lireVersion, VERSION_DEV } from '../server/utils/version'
 
-describe('Version du site (/__version__)', () => {
+describe('version du site (/__version__)', () => {
   it('sans fichier de version (poste, tests, aperçu) : repli « dev », jamais une erreur', () => {
     expect(lireVersion('/chemin/absent/version.json')).toEqual(VERSION_DEV)
   })

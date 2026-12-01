@@ -9,9 +9,9 @@
 ## Lancer le projet
 | Action | Commande |
 |---|---|
-| Installer | `npm install` |
-| Lancer | `npm run dev` |
-| Générer les pages | `npm run generate` (résultat dans `.output/public/`) |
+| Installer | `pnpm install` |
+| Lancer | `pnpm dev` |
+| Générer les pages | `pnpm generate` (résultat dans `.output/public/`) |
 
 ## Stories réalisées
 _(aucune pour l'instant)_

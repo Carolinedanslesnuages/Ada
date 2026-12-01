@@ -5,11 +5,15 @@ Lu par Codex, OpenCode, Cursor, Copilot, Gemini CLI… ; `CLAUDE.md` l'importe p
 Objectif : __OBJECTIF__
 
 ## Conventions
+- **Gestionnaire et style** (conventions de la Fabrique numérique) : **pnpm** (`pnpm add <paquet>`,
+  version exacte grâce à `.npmrc`, verrou `pnpm-lock.yaml` ; jamais `npm install`). pnpm n'accepte que
+  les paquets déclarés : un paquet importé figure dans `package.json`. `@antfu/eslint-config` vérifie et
+  met en forme (pas de Prettier) : `pnpm format` corrige.
 - Nuxt 4, Vue 3, TypeScript. **Une page = un fichier `app/pages/<adresse>.vue`** (`index.vue` pour
   l'accueil) ; composants réutilisables dans `app/components/`. `<script setup lang="ts">`,
   jamais de `any`.
 - **Référencement** : chaque page déclare son titre et sa description (`useSeoMeta({ title,
-  description })`), uniques et explicites. Les pages sont générées à l'avance (`npm run
+  description })`), uniques et explicites. Les pages sont générées à l'avance (`pnpm
   generate`) : pas de contenu qui n'apparaît qu'après un appel côté navigateur.
 - Gabarit commun dans `app/app.vue` (liens d'évitement, en-tête, pied de page du DSFR) : ne pas
   le dupliquer dans les pages.
@@ -59,17 +63,18 @@ de ce contrôle (`.github/workflows/ci.yml`) quand le site la sert comme un fich
 accepté en connaissance de cause s'inscrit dans `.emmanuelle-reference.json`, jamais pour faire
 passer une PR : on le corrige.
 
-Vérifié aussi sur le site généré : `npm run generate && npm run verifier:accessibilite` passe
+Vérifié aussi sur le site généré : `pnpm generate && pnpm verifier:accessibilite` passe
 axe-core sur chaque page (la CI échoue sinon).
 
 ## Commandes
 | Action | Commande |
 |---|---|
-| Installer | `npm install` |
-| Lancer | `npm run dev` |
-| Tests | `npm run test:unit -- --run` |
-| Lint / types | `npx oxlint . && npx eslint . && npm run type-check` |
-| Générer et vérifier | `npm run generate && npm run verifier:accessibilite` |
+| Installer | `pnpm install` |
+| Lancer | `pnpm dev` |
+| Tests | `pnpm test:unit --run` |
+| Lint / types | `pnpm lint && pnpm type-check` |
+| Corriger le style | `pnpm format` |
+| Générer et vérifier | `pnpm generate && pnpm verifier:accessibilite` |
 
 ## Messages de commit (release-please)
 Conventional Commits, versions SemVer calculées par release-please (jamais à la main) :
