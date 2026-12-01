@@ -1,9 +1,9 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { useFormulaireStore } from '../formulaire'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FORMULAIRE_ESSAI, reponseJson } from '@/__tests__/donnees'
+import { useFormulaireStore } from '../formulaire'
 
-describe('Magasin du formulaire', () => {
+describe('magasin du formulaire', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => vi.unstubAllGlobals())
 

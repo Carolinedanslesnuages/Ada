@@ -4,33 +4,33 @@
  * Ne jamais réutiliser l'identifiant d'une question supprimée : les anciennes réponses le portent.
  */
 export type TypeQuestion =
-  | 'texte'
-  | 'texte-long'
-  | 'courriel'
-  | 'telephone'
-  | 'nombre'
-  | 'date'
-  | 'choix-unique'
-  | 'choix-multiple';
+  | 'texte' |
+  'texte-long' |
+  'courriel' |
+  'telephone' |
+  'nombre' |
+  'date' |
+  'choix-unique' |
+  'choix-multiple'
 
 export interface Question {
   /** Identifiant stable (minuscules, chiffres, tirets) : colonne de l'export CSV. */
-  id: string;
-  libelle: string;
-  aide?: string;
-  type: TypeQuestion;
-  obligatoire: boolean;
+  id: string
+  libelle: string
+  aide?: string
+  type: TypeQuestion
+  obligatoire: boolean
   /** Choix proposés (types « choix-unique » et « choix-multiple »). */
-  choix?: string[];
+  choix?: string[]
   /** Longueur maximale d'un texte (500 par défaut, 5000 pour « texte-long »). */
-  longueurMax?: number;
+  longueurMax?: number
 }
 
 export interface Formulaire {
-  titre: string;
-  introduction: string;
-  messageConfirmation: string;
-  questions: Question[];
+  titre: string
+  introduction: string
+  messageConfirmation: string
+  questions: Question[]
 }
 
 export const FORMULAIRE: Formulaire = {
@@ -38,14 +38,30 @@ export const FORMULAIRE: Formulaire = {
   introduction: 'Merci de prendre quelques minutes pour répondre.',
   messageConfirmation: 'Merci, votre réponse a bien été enregistrée.',
   questions: [
-    { id: 'nom', libelle: 'Nom et prénom', type: 'texte', obligatoire: true },
-    { id: 'courriel', libelle: 'Adresse électronique', aide: 'Format attendu : nom@domaine.fr', type: 'courriel', obligatoire: true },
+    {
+      id: 'nom',
+      libelle: 'Nom et prénom',
+      type: 'texte',
+      obligatoire: true,
+    },
+    {
+      id: 'courriel',
+      libelle: 'Adresse électronique',
+      aide: 'Format attendu : nom@domaine.fr',
+      type: 'courriel',
+      obligatoire: true,
+    },
     {
       id: 'service',
       libelle: 'Votre service',
       type: 'choix-unique',
       obligatoire: true,
-      choix: ['Direction', 'Ressources humaines', 'Informatique', 'Autre'],
+      choix: [
+        'Direction',
+        'Ressources humaines',
+        'Informatique',
+        'Autre',
+      ],
     },
     {
       id: 'sujets',
@@ -55,6 +71,11 @@ export const FORMULAIRE: Formulaire = {
       obligatoire: false,
       choix: ['Formation', 'Équipement', 'Télétravail'],
     },
-    { id: 'message', libelle: 'Votre message', type: 'texte-long', obligatoire: false },
+    {
+      id: 'message',
+      libelle: 'Votre message',
+      type: 'texte-long',
+      obligatoire: false,
+    },
   ],
-};
+}

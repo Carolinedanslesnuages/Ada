@@ -1,14 +1,17 @@
+import type { Formulaire } from '@/services/formulaire'
 import { acceptHMRUpdate, defineStore } from 'pinia'
 import { ref } from 'vue'
-import { lireFormulaire, type Formulaire } from '@/services/formulaire'
+import { lireFormulaire } from '@/services/formulaire'
 
 /** La définition du formulaire : lue par l'écran de saisie et par la page « Réponses ». */
 export const useFormulaireStore = defineStore('formulaire', () => {
   const formulaire = ref<Formulaire | null>(null)
   const erreur = ref<string | null>(null)
 
-  async function charger(): Promise<void> {
-    if (formulaire.value) return
+  async function charger (): Promise<void> {
+    if (formulaire.value) {
+      return
+    }
     try {
       formulaire.value = await lireFormulaire()
       erreur.value = null
@@ -20,4 +23,6 @@ export const useFormulaireStore = defineStore('formulaire', () => {
   return { formulaire, erreur, charger }
 })
 
-if (import.meta.hot) import.meta.hot.accept(acceptHMRUpdate(useFormulaireStore, import.meta.hot))
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useFormulaireStore, import.meta.hot))
+}
