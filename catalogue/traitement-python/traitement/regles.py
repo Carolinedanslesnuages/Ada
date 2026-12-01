@@ -18,7 +18,9 @@ class Resultat:
 
 def nettoyer(ligne: dict[str, str]) -> dict[str, str]:
     """Espaces superflus retirés de chaque valeur ; nom en majuscules."""
-    propre = {colonne.strip(): (valeur or "").strip() for colonne, valeur in ligne.items()}
+    propre = {
+        colonne.strip(): (valeur or "").strip() for colonne, valeur in ligne.items()
+    }
     if "nom" in propre:
         propre["nom"] = propre["nom"].upper()
     return propre

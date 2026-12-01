@@ -21,7 +21,8 @@ def rapport_html(titre: str, source: str, resultat: Resultat, le: datetime) -> s
     """Rapport du traitement : page autonome, en français, titres hiérarchisés, tableaux avec
     légende et en-têtes (RGAA)."""
     lignes_ecartees = "\n".join(
-        f"<tr><td>{numero}</td><td>{escape(raison)}</td></tr>" for numero, raison in resultat.ecartees
+        f"<tr><td>{numero}</td><td>{escape(raison)}</td></tr>"
+        for numero, raison in resultat.ecartees
     )
     ecartees = (
         f"""<table>

@@ -8,7 +8,7 @@ Objectif : __OBJECTIF__
 - **Noms explicites** : chaque variable, fonction, paramètre ou classe dit ce qu'il contient ou
   fait, en toutes lettres et en français (`lignes_retenues`, `raison_de_rejet`), jamais `x`, `s`,
   `tmp`, `data2`. Seuls les noms imposés par les bibliothèques restent tels quels.
-- Python 3.13. Le traitement est un paquet `traitement/` lancé par `python -m traitement` :
+- Python 3.13. Le traitement est un paquet `traitement/` lancé par `uv run python -m traitement` :
   `lecture.py` (fichiers d'entrée), `regles.py` (règles métier, **fonctions pures**),
   `ecriture.py` (fichier de sortie et rapport), `__main__.py` (enchaînement).
 - **Une règle métier = une fonction de `regles.py`, testée** ; une ligne écartée l'est toujours
@@ -21,17 +21,19 @@ Objectif : __OBJECTIF__
 - Tout critère d'acceptation se traduit par au moins un test pytest (`tests/test_<sujet>.py`).
 - **Données** : uniquement fictives dans `donnees/entree/` ; `donnees/sortie/` et `rapport/` sont
   régénérés (jamais commités). Jamais de donnée réelle ou personnelle dans le dépôt.
-- Dépendances : versions figées dans `requirements.txt` (traitement) et `requirements-dev.txt`
-  (outils) ; une nouvelle dépendance est justifiée dans la fiche.
+- Dépendances : **uv** (conventions de la Fabrique numérique). Versions exactes dans `pyproject.toml`
+  (application et groupe `dev`), verrou `uv.lock` ; `uv add <paquet>==<version>` ajoute une dépendance
+  (jamais `pip install`) ; une nouvelle dépendance est justifiée dans la fiche.
 
 ## Commandes
 | Action | Commande |
 |---|---|
-| Environnement | `python3.13 -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt` |
-| Traiter | `python -m traitement [fichier.csv]` |
-| Tests | `pytest` |
-| Lint et format | `ruff check . && ruff format --check .` |
-| Types | `mypy` |
+| Environnement | `uv sync` |
+| Traiter | `uv run python -m traitement [fichier.csv]` |
+| Tests | `uv run pytest` |
+| Lint et format | `uv run ruff check . && uv run ruff format --check .` |
+| Corriger le style | `uv run ruff check --fix . && uv run ruff format .` |
+| Types | `uv run mypy` |
 
 ## Messages de commit (release-please)
 Conventional Commits, versions SemVer calculées par release-please (jamais à la main) :
