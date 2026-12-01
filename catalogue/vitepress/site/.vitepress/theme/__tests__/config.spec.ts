@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import config from '../../config.mts'
 
-describe('Réglages du site', () => {
+describe('réglages du site', () => {
   it('site en français, liens morts refusés, recherche intégrée', () => {
     expect(config.lang).toBe('fr-FR')
     expect(config.ignoreDeadLinks).toBe(false)

@@ -1,0 +1,11 @@
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+shellEmulator: true
+# Réglages de pnpm pour ce dossier (pnpm ne lit plus « overrides » dans package.json).
+overrides:
+  minimatch: 11.0.8
+
+# Scripts d'installation autorisés (pnpm bloque les autres) : le binaire d'esbuild vient de son paquet
+# de plateforme, son script ne fait que le vérifier.
+allowBuilds:
+  esbuild: false

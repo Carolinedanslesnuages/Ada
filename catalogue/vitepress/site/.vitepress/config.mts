@@ -11,7 +11,12 @@ export default defineConfig({
   // Thème clair seulement : le bouton clair/sombre de VitePress n'a pas de nom accessible avant
   // le chargement de la page (RGAA 11.9). Couleurs du DSFR.
   appearance: false,
-  head: [['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }]],
+  head: [
+    [
+      'link',
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+  ],
   themeConfig: {
     nav: [
       { text: 'Accueil', link: '/' },
@@ -41,7 +46,10 @@ export default defineConfig({
         },
       },
     },
-    outline: { label: 'Sur cette page', level: [2, 3] },
+    outline: {
+      label: 'Sur cette page',
+      level: [2, 3],
+    },
     // Pas de bloc « page précédente / suivante » : VitePress le balise comme un second pied de page
     // (deux « contentinfo », RGAA 12.6). La navigation passe par le menu latéral.
     docFooter: { prev: false, next: false },

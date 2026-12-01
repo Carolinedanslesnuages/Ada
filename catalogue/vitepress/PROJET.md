@@ -8,9 +8,9 @@
 ## Lancer le projet
 | Action | Commande |
 |---|---|
-| Installer | `npm install` |
-| Lancer | `npm run dev` |
-| Construire | `npm run build` (les pages sont dans `site/.vitepress/dist/`) |
+| Installer | `pnpm install` |
+| Lancer | `pnpm dev` |
+| Construire | `pnpm build` (les pages sont dans `site/.vitepress/dist/`) |
 
 ## Stories réalisées
 _(aucune pour l'instant)_

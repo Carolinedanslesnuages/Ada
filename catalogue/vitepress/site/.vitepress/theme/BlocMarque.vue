@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <span class="bloc-marque" aria-hidden="true">République<br />française</span>
+  <span class="bloc-marque" aria-hidden="true">République<br>française</span>
 </template>
 
 <style scoped>
