@@ -18,7 +18,7 @@ téléphone ou ordinateur depuis le navigateur et **fonctionne hors connexion**.
   nouvelle version est **proposée** (`src/components/MiseAJour.vue`), jamais imposée en pleine saisie.
 - État du réseau annoncé (`src/components/EtatConnexion.vue`).
 - Le service worker n'est actif qu'après construction : pour essayer hors connexion,
-  `npm run build-only && npx vite preview`, puis couper le réseau dans le navigateur.
+  `pnpm build-only && pnpm exec vite preview`, puis couper le réseau dans le navigateur.
 - Aucune donnée personnelle sensible sur l'appareil sans décision explicite (ADR).
 
 ## Conventions
@@ -26,6 +26,10 @@ téléphone ou ordinateur depuis le navigateur et **fonctionne hors connexion**.
   ou fait, en toutes lettres (`salleLibre`, `reservationsDuJour`, `violation`), jamais `el`,
   `x`, `s`, `tmp`, `data2`. Seuls les noms imposés par les bibliothèques restent tels quels
   (`vi`, `expect`, `app`…). Contrôlé par le lint (`id-length`, 3 caractères minimum) : la CI échoue sinon.
+- **Gestionnaire et style** (conventions de la Fabrique numérique) : **pnpm** (`pnpm add <paquet>`,
+  version exacte grâce à `.npmrc`, verrou `pnpm-lock.yaml` ; jamais `npm install`). pnpm n'accepte que
+  les paquets déclarés : un paquet importé figure dans `package.json`. `@antfu/eslint-config` vérifie et
+  met en forme (pas de Prettier) : `pnpm format` corrige.
 - Vue 3, `<script setup lang="ts">`, un dossier `src/views/` par écran, composants DSFR (`Dsfr*`
   de `@gouvminint/vue-dsfr`) plutôt que du HTML maison.
 - Données : uniquement depuis `src/donnees/*.json`, **via un store Pinia** (jamais lues directement
@@ -79,10 +83,11 @@ passer une PR : on le corrige.
 ## Commandes
 | Action | Commande |
 |---|---|
-| Lancer | `npm run dev` |
-| Tests | `npm run test:unit -- --run` |
-| Lint | `npx oxlint . && npx eslint .` |
-| Types et compilation | `npm run type-check && npm run build-only` |
+| Lancer | `pnpm dev` |
+| Tests | `pnpm test:unit --run` |
+| Lint | `pnpm lint` |
+| Corriger le style | `pnpm format` |
+| Types et compilation | `pnpm type-check && pnpm build-only` |
 
 ## Messages de commit (release-please)
 Conventional Commits, versions SemVer calculées par release-please (jamais à la main) :

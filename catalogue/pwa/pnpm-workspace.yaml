@@ -1,0 +1,13 @@
+minimumReleaseAgeExcludePrune: true
+
+trustPolicy: no-downgrade
+# pnpm refuse une version publiée sans la provenance des versions précédentes (« trust downgrade »).
+# workbox-build (via vite-plugin-pwa) dépend de cette préversion, publiée sans attestation :
+# exception limitée à cette version, à retirer dès qu'elle n'est plus utilisée.
+trustPolicyExclude:
+  - '@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1'
+
+shellEmulator: true
+# Réglages de pnpm pour ce dossier (pnpm ne lit plus « overrides » dans package.json).
+overrides:
+  minimatch: 11.0.8

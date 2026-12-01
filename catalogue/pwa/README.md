@@ -8,5 +8,5 @@ sur téléphone depuis le navigateur et fonctionne hors connexion. Fiche projet 
 décisions : [docs/adr/](docs/adr/README.md).
 
 ## Essayer hors connexion
-`npm ci && npm run build-only && npx vite preview`, ouvrir l'adresse affichée, puis couper le
+`pnpm install --frozen-lockfile && pnpm build-only && pnpm exec vite preview`, ouvrir l'adresse affichée, puis couper le
 réseau (outils de développement du navigateur) et recharger : l'application reste disponible.

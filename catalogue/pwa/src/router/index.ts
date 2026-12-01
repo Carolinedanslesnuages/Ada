@@ -3,7 +3,9 @@ import RelevesView from '../views/RelevesView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [{ path: '/', name: 'releves', component: RelevesView }],
+  routes: [
+    { path: '/', name: 'releves', component: RelevesView },
+  ],
 })
 
 // Titre de page qui dit où l'on est (RGAA 8.6).

@@ -1,16 +1,21 @@
-import { describe, it, expect, afterEach } from 'vitest'
-import { mount } from '@vue/test-utils'
 import VueDsfr from '@gouvminint/vue-dsfr'
+import { mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 import EtatConnexion from '../EtatConnexion.vue'
 
 const definirEnLigne = (valeur: boolean) => Object.defineProperty(navigator, 'onLine', { value: valeur, configurable: true })
 
-describe('État de la connexion', () => {
+describe('état de la connexion', () => {
   afterEach(() => definirEnLigne(true))
 
   it('ne dit rien en ligne, prévient hors connexion, et se met à jour', async () => {
     definirEnLigne(true)
-    const wrapper = mount(EtatConnexion, { global: { plugins: [VueDsfr] }, attachTo: document.body })
+    const wrapper = mount(EtatConnexion, {
+      global: {
+        plugins: [VueDsfr],
+      },
+      attachTo: document.body,
+    })
     expect(wrapper.text()).toBe('')
     definirEnLigne(false)
     window.dispatchEvent(new Event('offline'))
