@@ -7,7 +7,7 @@ import { annonceResultats, lireElements, rechercher } from '@/lib/recherche'
  * un événement « choix » (detail : l'élément choisi). Styles isolés (Shadow DOM), couleurs
  * réglables par la page hôte avec les variables CSS --composant-*.
  */
-const props = withDefaults(defineProps<{ titre?: string; elements?: string; libelle?: string }>(), {
+const props = withDefaults(defineProps<{ titre?: string, elements?: string, libelle?: string }>(), {
   titre: '__NOM_PROJET__',
   elements: '',
   libelle: 'Rechercher',
@@ -20,7 +20,7 @@ const tous = computed(() => lireElements(props.elements))
 const resultats = computed(() => rechercher(tous.value, recherche.value))
 const identifiant = `recherche-${Math.random().toString(36).slice(2, 8)}`
 
-function choisir(element: string): void {
+function choisir (element: string): void {
   choisi.value = element
   emit('choix', element)
 }
@@ -28,10 +28,14 @@ function choisir(element: string): void {
 
 <template>
   <section class="composant" :aria-labelledby="`${identifiant}-titre`">
-    <h2 :id="`${identifiant}-titre`" class="composant__titre">{{ titre }}</h2>
+    <h2 :id="`${identifiant}-titre`" class="composant__titre">
+      {{ titre }}
+    </h2>
     <label :for="identifiant" class="composant__libelle">{{ libelle }}</label>
-    <input :id="identifiant" v-model="recherche" class="composant__champ" type="search" autocomplete="off" />
-    <p class="composant__annonce" role="status">{{ annonceResultats(resultats.length) }}</p>
+    <input :id="identifiant" v-model="recherche" class="composant__champ" type="search" autocomplete="off">
+    <p class="composant__annonce" role="status">
+      {{ annonceResultats(resultats.length) }}
+    </p>
     <ul v-if="resultats.length" class="composant__liste">
       <li v-for="element in resultats" :key="element">
         <button type="button" class="composant__choix" :aria-pressed="element === choisi ? 'true' : 'false'" @click="choisir(element)">

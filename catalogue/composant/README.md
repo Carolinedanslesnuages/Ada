@@ -7,7 +7,7 @@ n'importe quelle page. Fiche projet : [PROJET.md](PROJET.md) ; consignes pour le
 [AGENTS.md](AGENTS.md) ; décisions : [docs/adr/](docs/adr/README.md).
 
 ## L'intégrer
-`npm ci && npm run build-only` produit `dist/composant.js`, à publier puis à charger :
+`pnpm install --frozen-lockfile && pnpm build-only` produit `dist/composant.js`, à publier puis à charger :
 
 ```html
 <script type="module" src="https://adresse-du-composant/composant.js"></script>

@@ -8,4 +8,6 @@ import RechercheListe from './components/RechercheListe.ce.vue'
  */
 export const NOM_BALISE = 'composant-__SLUG__'.toLowerCase().replace(/[^a-z0-9-]/g, '')
 
-if (!customElements.get(NOM_BALISE)) customElements.define(NOM_BALISE, defineCustomElement(RechercheListe))
+if (!customElements.get(NOM_BALISE)) {
+  customElements.define(NOM_BALISE, defineCustomElement(RechercheListe))
+}
