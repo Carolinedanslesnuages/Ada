@@ -1,14 +1,21 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import VueDsfr from '@gouvminint/vue-dsfr'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import VueDsfr from '@gouvminint/vue-dsfr'
-import RelevesView from '../RelevesView.vue'
-import { simulerLocalStorage } from '@/__tests__/stockage-simule'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { violationsAccessibilite } from '@/__tests__/accessibilite'
+import { simulerLocalStorage } from '@/__tests__/stockage-simule'
+import RelevesView from '../RelevesView.vue'
 
-const monter = () => mount(RelevesView, { global: { plugins: [VueDsfr] }, attachTo: document.body })
+function monter () {
+  return mount(RelevesView, {
+    global: {
+      plugins: [VueDsfr],
+    },
+    attachTo: document.body,
+  })
+}
 
-describe('Écran des relevés', () => {
+describe('écran des relevés', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     simulerLocalStorage()

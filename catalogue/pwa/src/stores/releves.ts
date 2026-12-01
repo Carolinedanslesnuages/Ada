@@ -14,23 +14,32 @@ export const useRelevesStore = defineStore('releves', () => {
   const releves = ref<Releve[]>(lire<Releve[]>('releves', []))
   const erreur = ref<string | null>(null)
 
-  function enregistrer(): void {
+  function enregistrer (): void {
     erreur.value = ecrire('releves', releves.value)
       ? null
       : 'L’appareil n’a pas pu enregistrer : son stockage est plein ou désactivé.'
   }
 
-  function ajouter(texte: string): void {
-    releves.value = [{ id: crypto.randomUUID(), texte: texte.trim(), saisiLe: new Date().toISOString() }, ...releves.value]
+  function ajouter (texte: string): void {
+    releves.value = [
+      {
+        id: crypto.randomUUID(),
+        texte: texte.trim(),
+        saisiLe: new Date().toISOString(),
+      },
+      ...releves.value,
+    ]
     enregistrer()
   }
 
-  function supprimer(id: string): void {
-    releves.value = releves.value.filter((releve) => releve.id !== id)
+  function supprimer (id: string): void {
+    releves.value = releves.value.filter(releve => releve.id !== id)
     enregistrer()
   }
 
   return { releves, erreur, ajouter, supprimer }
 })
 
-if (import.meta.hot) import.meta.hot.accept(acceptHMRUpdate(useRelevesStore, import.meta.hot))
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useRelevesStore, import.meta.hot))
+}

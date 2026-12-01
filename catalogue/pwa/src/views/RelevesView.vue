@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import { ref } from 'vue'
 import { useRelevesStore } from '@/stores/releves'
 
 const magasin = useRelevesStore()
@@ -9,7 +9,7 @@ const texte = ref('')
 const erreurSaisie = ref('')
 const annonce = ref('')
 
-function ajouter(): void {
+function ajouter (): void {
   if (!texte.value.trim()) {
     erreurSaisie.value = 'Écrivez le relevé avant de l’ajouter'
     return
@@ -20,7 +20,7 @@ function ajouter(): void {
   erreurSaisie.value = ''
 }
 
-function supprimer(id: string): void {
+function supprimer (id: string): void {
   magasin.supprimer(id)
   annonce.value = 'Relevé supprimé.'
 }
@@ -37,15 +37,25 @@ const dateLisible = (iso: string) => new Date(iso).toLocaleString('fr-FR', { dat
     <DsfrButton type="submit" label="Ajouter" icon="fr-icon-add-line" />
   </form>
 
-  <p role="status" class="fr-sr-only">{{ annonce }}</p>
+  <p role="status" class="fr-sr-only">
+    {{ annonce }}
+  </p>
   <DsfrAlert v-if="erreur" type="error" small :description="erreur" class="fr-mb-2w" />
 
-  <h2 class="fr-h5">Relevés ({{ releves.length }})</h2>
-  <p v-if="releves.length === 0">Aucun relevé pour l’instant.</p>
+  <h2 class="fr-h5">
+    Relevés ({{ releves.length }})
+  </h2>
+  <p v-if="releves.length === 0">
+    Aucun relevé pour l’instant.
+  </p>
   <ul v-else class="fr-p-0 releves">
     <li v-for="releve in releves" :key="releve.id" class="fr-mb-2w">
-      <p class="fr-mb-1v">{{ releve.texte }}</p>
-      <p class="fr-text--xs fr-mb-1v">Saisi le {{ dateLisible(releve.saisiLe) }}</p>
+      <p class="fr-mb-1v">
+        {{ releve.texte }}
+      </p>
+      <p class="fr-text--xs fr-mb-1v">
+        Saisi le {{ dateLisible(releve.saisiLe) }}
+      </p>
       <DsfrButton size="sm" tertiary label="Supprimer" :aria-label="`Supprimer le relevé « ${releve.texte} »`" @click="supprimer(releve.id)" />
     </li>
   </ul>
@@ -57,7 +67,9 @@ const dateLisible = (iso: string) => new Date(iso).toLocaleString('fr-FR', { dat
         <li><strong>iPhone (Safari)</strong> : bouton Partager, puis « Sur l’écran d’accueil ».</li>
         <li><strong>Ordinateur (Chrome, Edge)</strong> : icône d’installation dans la barre d’adresse.</li>
       </ul>
-      <p class="fr-mb-0">Une fois installée, elle s’ouvre comme une application et fonctionne sans réseau.</p>
+      <p class="fr-mb-0">
+        Une fois installée, elle s’ouvre comme une application et fonctionne sans réseau.
+      </p>
     </DsfrAccordion>
   </DsfrAccordionsGroup>
 </template>
