@@ -11,7 +11,7 @@
 // les dépendances npm sont en version exacte.
 // Usage : node scripts/verifier-modele.mjs <modèle>      (ex. : vue-nest-dsfr, maquette)
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 
@@ -74,8 +74,10 @@ for (const source of [socle, dossier]) {
     copyFileSync(join(source, fichier), join(projet, fichier))
   }
 }
-// Un dépôt Git, comme chez le PO : Ruff et les autres outils lisent .gitignore (environnements de vérification).
+// Un dépôt Git, comme chez le PO : Ruff et les autres outils lisent .gitignore.
 execFileSync('git', ['init', '-q'], { cwd: projet })
+// Les dossiers de vérification ne sont pas du projet : exclus sans toucher à son .gitignore.
+appendFileSync(join(projet, '.git', 'info', 'exclude'), '.venv-verification/\n.pnpm-verification/\n')
 const venv = join(projet, '.venv-verification')
 // pnpm (projets avec pnpm-lock.yaml) est installé dans ce dossier du projet jetable, puis ajouté au PATH.
 const dossierPnpm = join(projet, '.pnpm-verification')
