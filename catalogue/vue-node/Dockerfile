@@ -2,15 +2,18 @@
 # Construction : docker build --build-arg VERSION=$(cat version.txt) --build-arg COMMIT=$(git rev-parse HEAD) -t <nom> .
 FROM node:24-bookworm-slim AS front
 WORKDIR /app/front
-COPY front/package.json front/package-lock.json ./
-RUN npm ci --no-audit --no-fund --fetch-retries=5
+# corepack fournit la version de pnpm inscrite dans package.json (« packageManager »).
+RUN corepack enable
+COPY front/package.json front/pnpm-lock.yaml front/pnpm-workspace.yaml front/.npmrc ./
+RUN pnpm install --frozen-lockfile
 COPY front/ ./
-RUN npm run build-only
+RUN pnpm build-only
 
 FROM node:24-bookworm-slim AS api
 WORKDIR /app/api
-COPY api/package.json api/package-lock.json ./
-RUN npm ci --omit=dev --no-audit --no-fund --fetch-retries=5
+RUN corepack enable
+COPY api/package.json api/pnpm-lock.yaml api/pnpm-workspace.yaml api/.npmrc ./
+RUN pnpm install --prod --frozen-lockfile && pnpm store prune
 COPY api/src ./src
 COPY api/migrations ./migrations
 

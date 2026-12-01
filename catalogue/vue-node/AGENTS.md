@@ -9,6 +9,11 @@ Objectif : __OBJECTIF__
   ou fait, en toutes lettres (`salleLibre`, `reservationsDuJour`, `violation`), jamais `el`,
   `x`, `s`, `tmp`, `data2`. Seuls les noms imposés par les bibliothèques restent tels quels
   (`vi`, `expect`, `app`…). Contrôlé par le lint (`id-length`, 3 caractères minimum) : la CI échoue sinon.
+- **Gestionnaire et style** (conventions de la Fabrique numérique) : **pnpm** pour `api/` et `front/`
+  (`cd api && pnpm add <paquet>`, version exacte grâce à `.npmrc`, verrou `pnpm-lock.yaml` ; jamais
+  `npm install`). pnpm n'accepte que les paquets déclarés : un paquet importé figure dans
+  `package.json`. `@antfu/eslint-config` vérifie et met en forme (pas de Prettier) : `pnpm format`
+  corrige. Dans l'API, `process` s'importe de `node:process`.
 - API (`api/`) : Node.js 24 + Express 5, TypeScript exécuté directement par Node (pas de
   compilation ; imports avec suffixe `.ts`, pas d'`enum` ni de `namespace`). Une route par
   domaine métier dans `src/routes/<domaine>.ts`, branchée dans `src/app.ts`. Routes sous `/api`,
@@ -80,11 +85,12 @@ passer une PR : on le corrige.
 ## Commandes
 | Action | Commande |
 |---|---|
-| Lancer l'API | `cd api && npm run start:dev` (préfixe `/api`, port 3000, base créée au démarrage) |
-| Lancer le front | `cd front && npm run dev` (proxy `/api` vers le port 3000) |
-| Tests | `cd api && npm test && npm run test:e2e && cd ../front && npm run test:unit -- --run` |
-| Lint | `cd api && npm run lint && cd ../front && npm run lint` |
-| Types / compilation | `cd api && npm run build && cd ../front && npm run type-check` |
+| Lancer l'API | `cd api && pnpm start:dev` (préfixe `/api`, port 3000, base créée au démarrage) |
+| Lancer le front | `cd front && pnpm dev` (proxy `/api` vers le port 3000) |
+| Tests | `cd api && pnpm test && pnpm test:e2e && cd ../front && pnpm test:unit --run` |
+| Lint | `cd api && pnpm lint && cd ../front && pnpm lint` |
+| Corriger le style | `cd api && pnpm format && cd ../front && pnpm format` |
+| Types / compilation | `cd api && pnpm build && cd ../front && pnpm type-check` |
 
 ## Messages de commit (release-please)
 Conventional Commits, versions SemVer calculées par release-please (jamais à la main) :
