@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { Question, Valeur } from '@/services/formulaire'
+import { computed } from 'vue'
 
 /** Une question du formulaire, rendue avec le composant DSFR adapté à son type. */
-const props = defineProps<{ question: Question; erreur?: string }>()
+const props = defineProps<{ question: Question, erreur?: string }>()
 const valeur = defineModel<Valeur | undefined>()
 
 const identifiant = computed(() => `question-${props.question.id}`)
@@ -17,22 +17,37 @@ const options = computed(() =>
   })),
 )
 const typeChamp = computed(
-  () => ({ courriel: 'email', telephone: 'tel', nombre: 'number', date: 'date' })[props.question.type as string] ?? 'text',
+  () => ({
+    courriel: 'email',
+    telephone: 'tel',
+    nombre: 'number',
+    date: 'date',
+  })[props.question.type as string] ?? 'text',
 )
 const autocompletion = computed(
-  () => ({ courriel: 'email', telephone: 'tel' })[props.question.type as string] ?? (props.question.id === 'nom' ? 'name' : undefined),
+  () => ({ courriel: 'email', telephone: 'tel' })[props.question.type as string] ?? (props.question.id === 'nom'
+    ? 'name'
+    : undefined),
 )
 const texte = computed({
-  get: () => (typeof valeur.value === 'string' || typeof valeur.value === 'number' ? valeur.value : ''),
+  get: () => (typeof valeur.value === 'string' || typeof valeur.value === 'number'
+    ? valeur.value
+    : ''),
   set: (nouvelle: string | number) => (valeur.value = nouvelle),
 })
 const choixMultiples = computed({
-  get: () => (Array.isArray(valeur.value) ? valeur.value : []),
+  get: () => (Array.isArray(valeur.value)
+    ? valeur.value
+    : []),
   set: (nouveaux: unknown[]) => (valeur.value = nouveaux.map(String)),
 })
 const choixUnique = computed({
-  get: () => (typeof valeur.value === 'string' ? valeur.value : undefined),
-  set: (nouveau: string | number | boolean | undefined) => (valeur.value = nouveau === undefined ? undefined : String(nouveau)),
+  get: () => (typeof valeur.value === 'string'
+    ? valeur.value
+    : undefined),
+  set: (nouveau: string | number | boolean | undefined) => (valeur.value = nouveau === undefined
+    ? undefined
+    : String(nouveau)),
 })
 </script>
 

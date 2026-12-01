@@ -1,33 +1,56 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import type { Reponse } from '@/services/formulaire'
+import VueDsfr from '@gouvminint/vue-dsfr'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import VueDsfr from '@gouvminint/vue-dsfr'
-import ReponsesView from '../ReponsesView.vue'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { violationsAccessibilite } from '@/__tests__/accessibilite'
 import { FORMULAIRE_ESSAI, reponseJson } from '@/__tests__/donnees'
-import type { Reponse } from '@/services/formulaire'
+import ReponsesView from '../ReponsesView.vue'
 
 const REPONSES: Reponse[] = [
-  { id: 2, recueillieLe: '2026-11-16T14:05:00.000Z', valeurs: { nom: 'Lou Bernard', courriel: 'lou@exemple.fr', service: 'RH', sujets: ['Formation', 'Équipement'] } },
-  { id: 1, recueillieLe: '2026-11-15T09:00:00.000Z', valeurs: { nom: 'Camille Martin', courriel: 'camille@exemple.fr', service: 'DSI' } },
+  {
+    id: 2,
+    recueillieLe: '2026-11-16T14:05:00.000Z',
+    valeurs: {
+      nom: 'Lou Bernard',
+      courriel: 'lou@exemple.fr',
+      service: 'RH',
+      sujets: ['Formation', 'Équipement'],
+    },
+  },
+  {
+    id: 1,
+    recueillieLe: '2026-11-15T09:00:00.000Z',
+    valeurs: { nom: 'Camille Martin', courriel: 'camille@exemple.fr', service: 'DSI' },
+  },
 ]
 
-const simulerServeur = (reponses: Reponse[] | null) =>
-  vi.stubGlobal(
+function simulerServeur (reponses: Reponse[] | null) {
+  return vi.stubGlobal(
     'fetch',
     vi.fn<typeof fetch>(async (adresse) => {
-      if (String(adresse) === '/api/formulaire') return reponseJson(FORMULAIRE_ESSAI)
-      return reponses ? reponseJson(reponses) : reponseJson({}, 500)
+      if (String(adresse) === '/api/formulaire') {
+        return reponseJson(FORMULAIRE_ESSAI)
+      }
+      return reponses
+        ? reponseJson(reponses)
+        : reponseJson({}, 500)
     }),
   )
+}
 
-const monter = async () => {
-  const wrapper = mount(ReponsesView, { global: { plugins: [VueDsfr] }, attachTo: document.body })
+async function monter () {
+  const wrapper = mount(ReponsesView, {
+    global: {
+      plugins: [VueDsfr],
+    },
+    attachTo: document.body,
+  })
   await flushPromises()
   return wrapper
 }
 
-describe('Page « Réponses »', () => {
+describe('page « Réponses »', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -38,8 +61,16 @@ describe('Page « Réponses »', () => {
     simulerServeur(REPONSES)
     const wrapper = await monter()
     expect(wrapper.find('caption').text()).toContain('Réponses reçues')
-    const entetes = wrapper.findAll('th').map((entete) => entete.text())
-    expect(entetes).toEqual(['N°', 'Reçue le', 'Nom et prénom', 'Adresse électronique', 'Votre service', 'Sujets', 'Votre message'])
+    const entetes = wrapper.findAll('th').map(entete => entete.text())
+    expect(entetes).toEqual([
+      'N°',
+      'Reçue le',
+      'Nom et prénom',
+      'Adresse électronique',
+      'Votre service',
+      'Sujets',
+      'Votre message',
+    ])
     expect(wrapper.text()).toContain('Formation, Équipement')
     expect(wrapper.text()).toContain('16/11/2026 15:05')
     expect(wrapper.text()).toContain('2 réponse(s) reçue(s).')

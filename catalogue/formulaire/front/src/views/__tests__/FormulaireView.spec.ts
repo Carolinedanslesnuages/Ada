@@ -1,32 +1,45 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import VueDsfr from '@gouvminint/vue-dsfr'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import VueDsfr from '@gouvminint/vue-dsfr'
-import FormulaireView from '../FormulaireView.vue'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { violationsAccessibilite } from '@/__tests__/accessibilite'
 import { FORMULAIRE_ESSAI, reponseJson } from '@/__tests__/donnees'
+import FormulaireView from '../FormulaireView.vue'
 
-type Appel = { adresse: string; methode: string; corps: unknown }
+interface Appel { adresse: string, methode: string, corps: unknown }
 
-const simulerServeur = (reponseEnvoi: () => Response) => {
+function simulerServeur (reponseEnvoi: () => Response) {
   const appels: Appel[] = []
   vi.stubGlobal(
     'fetch',
     vi.fn<typeof fetch>(async (adresse, options) => {
-      appels.push({ adresse: String(adresse), methode: options?.method ?? 'GET', corps: options?.body ? JSON.parse(String(options.body)) : null })
-      return String(adresse) === '/api/formulaire' ? reponseJson(FORMULAIRE_ESSAI) : reponseEnvoi()
+      appels.push({
+        adresse: String(adresse),
+        methode: options?.method ?? 'GET',
+        corps: options?.body
+          ? JSON.parse(String(options.body))
+          : null,
+      })
+      return String(adresse) === '/api/formulaire'
+        ? reponseJson(FORMULAIRE_ESSAI)
+        : reponseEnvoi()
     }),
   )
   return appels
 }
 
-const monter = async () => {
-  const wrapper = mount(FormulaireView, { global: { plugins: [VueDsfr] }, attachTo: document.body })
+async function monter () {
+  const wrapper = mount(FormulaireView, {
+    global: {
+      plugins: [VueDsfr],
+    },
+    attachTo: document.body,
+  })
   await flushPromises()
   return wrapper
 }
 
-describe('Écran du formulaire', () => {
+describe('écran du formulaire', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -69,7 +82,12 @@ describe('Écran du formulaire', () => {
     expect(appels[appels.length - 1]).toEqual({
       adresse: '/api/reponses',
       methode: 'POST',
-      corps: { nom: 'Camille Martin', courriel: 'camille@exemple.fr', service: 'DSI', sujets: ['Formation'] },
+      corps: {
+        nom: 'Camille Martin',
+        courriel: 'camille@exemple.fr',
+        service: 'DSI',
+        sujets: ['Formation'],
+      },
     })
     expect(wrapper.find('[role="status"]').text()).toContain('Merci, votre réponse a bien été enregistrée.')
     expect((wrapper.find('input#question-nom').element as HTMLInputElement).value).toBe('')
@@ -78,7 +96,10 @@ describe('Écran du formulaire', () => {
 
   it('affiche les erreurs du serveur sous chaque champ et dans un résumé qui prend le focus', async () => {
     simulerServeur(() =>
-      reponseJson({ erreur: 'Le formulaire contient des erreurs', erreurs: { nom: 'Le champ « Nom et prénom » est obligatoire' } }, 400),
+      reponseJson({
+        erreur: 'Le formulaire contient des erreurs',
+        erreurs: { nom: 'Le champ « Nom et prénom » est obligatoire' },
+      }, 400),
     )
     const wrapper = await monter()
     await wrapper.find('form').trigger('submit')

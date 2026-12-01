@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
+import type { Valeurs } from '@/services/formulaire'
 import { storeToRefs } from 'pinia'
+import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
 import ChampQuestion from '@/components/ChampQuestion.vue'
-import { envoyerReponse, type Valeurs } from '@/services/formulaire'
+import { envoyerReponse } from '@/services/formulaire'
 import { useFormulaireStore } from '@/stores/formulaire'
 
 const magasin = useFormulaireStore()
@@ -17,8 +18,10 @@ const resumeErreurs = useTemplateRef<HTMLElement>('resume-erreurs')
 
 onMounted(() => magasin.charger())
 
-async function envoyer(): Promise<void> {
-  if (!formulaire.value || envoiEnCours.value) return
+async function envoyer (): Promise<void> {
+  if (!formulaire.value || envoiEnCours.value) {
+    return
+  }
   envoiEnCours.value = true
   confirmation.value = null
   erreurEnvoi.value = null
@@ -41,8 +44,9 @@ async function envoyer(): Promise<void> {
   }
 }
 
-const libelleDe = (identifiant: string) =>
-  formulaire.value?.questions.find((question) => question.id === identifiant)?.libelle ?? identifiant
+function libelleDe (identifiant: string) {
+  return formulaire.value?.questions.find(question => question.id === identifiant)?.libelle ?? identifiant
+}
 </script>
 
 <template>
@@ -64,7 +68,9 @@ const libelleDe = (identifiant: string) =>
       tabindex="-1"
       class="fr-alert fr-alert--error fr-mb-3w"
     >
-      <h2 class="fr-alert__title">Le formulaire contient {{ Object.keys(erreurs).length }} erreur(s)</h2>
+      <h2 class="fr-alert__title">
+        Le formulaire contient {{ Object.keys(erreurs).length }} erreur(s)
+      </h2>
       <ul>
         <li v-for="(message, identifiant) in erreurs" :key="identifiant">
           <a :href="`#question-${identifiant}`">{{ libelleDe(String(identifiant)) }} : {{ message }}</a>
@@ -73,12 +79,16 @@ const libelleDe = (identifiant: string) =>
     </div>
 
     <form novalidate @submit.prevent="envoyer">
-      <p class="fr-hint-text">Les champs marqués « (obligatoire) » doivent être remplis.</p>
+      <p class="fr-hint-text">
+        Les champs marqués « (obligatoire) » doivent être remplis.
+      </p>
       <div v-for="question in formulaire.questions" :key="question.id" class="fr-mb-3w">
         <ChampQuestion v-model="valeurs[question.id]" :question="question" :erreur="erreurs[question.id]" />
       </div>
       <DsfrButton type="submit" :label="envoiEnCours ? 'Envoi en cours…' : 'Envoyer ma réponse'" :disabled="envoiEnCours" />
     </form>
   </template>
-  <p v-else role="status">Chargement du formulaire…</p>
+  <p v-else role="status">
+    Chargement du formulaire…
+  </p>
 </template>
