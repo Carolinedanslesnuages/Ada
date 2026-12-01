@@ -1,16 +1,19 @@
-import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
 
 // Les tests tournent à la racine du projet (vitest.config.ts).
 const lireFichier = (chemin: string) => readFileSync(resolve(process.cwd(), chemin), 'utf8')
 const manifeste = JSON.parse(lireFichier('public/manifest.json'))
 
 describe('manifest.json (Manifest V3, Chrome, Edge, Firefox)', () => {
-  it('Manifest V3, fenêtre et arrière-plan au bon endroit', () => {
+  it('manifest V3, fenêtre et arrière-plan au bon endroit', () => {
     expect(manifeste.manifest_version).toBe(3)
     expect(manifeste.action.default_popup).toBe('index.html')
-    expect(manifeste.background).toMatchObject({ service_worker: 'background.js', scripts: ['background.js'] })
+    expect(manifeste.background).toMatchObject({
+      service_worker: 'background.js',
+      scripts: ['background.js'],
+    })
   })
 
   it('même version que le projet (tenue à jour par release-please)', () => {

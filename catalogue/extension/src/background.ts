@@ -5,9 +5,11 @@
 // Arrière-plan : n'importer que des modules sans dépendance (pas de Vue ni de Pinia ici).
 import { REGLAGES_PAR_DEFAUT } from './reglages'
 
-export async function initialiser(): Promise<void> {
+export async function initialiser (): Promise<void> {
   const existants = await chrome.storage.local.get('reglages')
-  if (!('reglages' in existants)) await chrome.storage.local.set({ reglages: REGLAGES_PAR_DEFAUT })
+  if (!('reglages' in existants)) {
+    await chrome.storage.local.set({ reglages: REGLAGES_PAR_DEFAUT })
+  }
 }
 
 if (typeof chrome !== 'undefined' && chrome.runtime?.onInstalled) {

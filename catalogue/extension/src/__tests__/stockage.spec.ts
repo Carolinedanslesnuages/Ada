@@ -1,8 +1,8 @@
-import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ecrire, lire } from '@/services/stockage'
 import { simulerChromeStorage, simulerLocalStorage } from './donnees'
 
-describe('Stockage de l’extension', () => {
+describe('stockage de l’extension', () => {
   beforeEach(() => {
     simulerLocalStorage()
   })
@@ -11,7 +11,9 @@ describe('Stockage de l’extension', () => {
   it('utilise chrome.storage.local dans le navigateur', async () => {
     const { memoire } = simulerChromeStorage()
     await ecrire('reglages', { active: false })
-    expect(memoire).toEqual({ reglages: { active: false } })
+    expect(memoire).toEqual({
+      reglages: { active: false },
+    })
     expect(await lire('reglages', { active: true })).toEqual({ active: false })
     expect(window.localStorage.length).toBe(0)
   })

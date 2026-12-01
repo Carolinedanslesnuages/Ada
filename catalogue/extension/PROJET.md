@@ -9,8 +9,8 @@
 ## Lancer le projet
 | Action | Commande |
 |---|---|
-| Fenêtre seule | `npm run dev` |
-| Construire | `npm run build-only` (dossier `dist/`, voir README) |
+| Fenêtre seule | `pnpm dev` |
+| Construire | `pnpm build-only` (dossier `dist/`, voir README) |
 
 ## Stories réalisées
 _(aucune pour l'instant)_

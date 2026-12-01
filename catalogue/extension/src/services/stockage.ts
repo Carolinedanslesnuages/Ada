@@ -4,20 +4,27 @@
  */
 const PREFIXE = 'extension:'
 
-const stockageNavigateur = (): chrome.storage.StorageArea | null =>
-  typeof chrome !== 'undefined' && chrome.storage?.local ? chrome.storage.local : null
+function stockageNavigateur (): chrome.storage.StorageArea | null {
+  return typeof chrome !== 'undefined' && chrome.storage?.local
+    ? chrome.storage.local
+    : null
+}
 
-export async function lire<T>(cle: string, valeurParDefaut: T): Promise<T> {
+export async function lire<T> (cle: string, valeurParDefaut: T): Promise<T> {
   const zone = stockageNavigateur()
   if (zone) {
     const resultat = await zone.get(cle)
-    return cle in resultat ? (resultat[cle] as T) : valeurParDefaut
+    return cle in resultat
+      ? (resultat[cle] as T)
+      : valeurParDefaut
   }
   const brut = window.localStorage.getItem(PREFIXE + cle)
-  return brut === null ? valeurParDefaut : (JSON.parse(brut) as T)
+  return brut === null
+    ? valeurParDefaut
+    : (JSON.parse(brut) as T)
 }
 
-export async function ecrire<T>(cle: string, valeur: T): Promise<void> {
+export async function ecrire<T> (cle: string, valeur: T): Promise<void> {
   const zone = stockageNavigateur()
   if (zone) {
     await zone.set({ [cle]: valeur })
