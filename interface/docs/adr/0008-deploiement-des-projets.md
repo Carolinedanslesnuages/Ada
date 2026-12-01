@@ -40,7 +40,8 @@ et publier un chart rangé avec le code (`release-helm-local.yml`) ou dans un d�
 - **Encore ouvert** :
   - cible (Cloud Pi Native ?) et registre (ghcr.io ou celui de CPiN) : `image.repository` est à
     fournir par l'équipe infra ;
-  - publication de l'image et du chart (`build-docker.yml`, `release-helm-local.yml` de
-    fabnum-cicd) ;
+  - publication du chart (`release-helm-local.yml` de fabnum-cicd) ; l'image est publiée sur GHCR
+    à chaque fusion dans `main` (`cd.yml`, `build-docker.yml` et `scan-trivy.yml`), registre du POC : Cloud Pi
+    Native viendra avec le déploiement réel ;
   - `vue-nest-dsfr` (API NestJS + PostgreSQL : base externe à brancher par secret) ;
   - passage à l'option B si l'organisation impose des dépôts `-infra`.

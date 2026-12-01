@@ -42,8 +42,8 @@ retrouver cette forme.
 - **Négatives** : deux images à construire en CI ; le fichier `.gitlab-ci-dso.yml` n'est vérifié
   par aucun contrôle d'ADA (il ne s'exécute que sur Cloud Pi Native).
 - **Encore ouvert** :
-  - publication des images et du chart depuis GitHub (`build-docker.yml`, `release-helm-local.yml`
-    de fabnum-cicd).
+  - publication du chart depuis GitHub (`release-helm-local.yml` de fabnum-cicd) ; les images sont
+    déjà publiées sur GHCR à chaque fusion dans `main` (`cd.yml`, registre du POC).
 
 ## Suite du 2026-11-27 — `vue-nest-dsfr`
 Même décision pour `vue-nest-dsfr` (point laissé ouvert par l'ADR-0008), avec deux différences :
