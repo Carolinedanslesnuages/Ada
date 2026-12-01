@@ -3,7 +3,9 @@ import CarteView from '../views/CarteView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [{ path: '/', name: 'carte', component: CarteView }],
+  routes: [
+    { path: '/', name: 'carte', component: CarteView },
+  ],
 })
 
 // Titre de page qui dit où l'on est (RGAA 8.6).

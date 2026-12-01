@@ -1,19 +1,25 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import VueDsfr from '@gouvminint/vue-dsfr'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import VueDsfr from '@gouvminint/vue-dsfr'
-import CarteView from '../CarteView.vue'
-import { useLieuxStore } from '@/stores/lieux'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { violationsAccessibilite } from '@/__tests__/accessibilite'
+import { useLieuxStore } from '@/stores/lieux'
+import CarteView from '../CarteView.vue'
 
 // La carte (WebGL) est remplacée : son contenu est vérifié dans le navigateur ; ici, la liste.
-const monter = () =>
-  mount(CarteView, {
-    global: { plugins: [VueDsfr], stubs: { CarteLieux: { template: '<div role="region" aria-label="Carte des lieux"></div>' } } },
+function monter () {
+  return mount(CarteView, {
+    global: {
+      plugins: [VueDsfr],
+      stubs: {
+        CarteLieux: { template: '<div role="region" aria-label="Carte des lieux"></div>' },
+      },
+    },
     attachTo: document.body,
   })
+}
 
-describe('Carte des lieux', () => {
+describe('carte des lieux', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => {
     document.body.innerHTML = ''
@@ -21,7 +27,7 @@ describe('Carte des lieux', () => {
 
   it('liste tous les lieux, triés, avec catégorie et adresse : l’alternative à la carte', () => {
     const wrapper = monter()
-    const noms = wrapper.findAll('.liste-lieux h3').map((titre) => titre.text())
+    const noms = wrapper.findAll('.liste-lieux h3').map(titre => titre.text())
     expect(noms).toHaveLength(6)
     expect(noms).toEqual([...noms].sort((premier, second) => premier.localeCompare(second, 'fr')))
     expect(wrapper.find('.liste-lieux').text()).toContain('Salles de réunion — 8 boulevard Imaginaire, 75011 Paris')
@@ -33,7 +39,7 @@ describe('Carte des lieux', () => {
     const wrapper = monter()
     await wrapper.find('#categorie-accueil').setValue(false)
     await wrapper.find('#categorie-equipement').setValue(false)
-    expect(wrapper.findAll('.liste-lieux h3').map((titre) => titre.text())).toEqual(['Salle de réunion Bastille', 'Salle Montparnasse'])
+    expect(wrapper.findAll('.liste-lieux h3').map(titre => titre.text())).toEqual(['Salle de réunion Bastille', 'Salle Montparnasse'])
     expect(wrapper.find('[role="status"]').text()).toBe('2 lieux affichés')
     await wrapper.find('#categorie-salle').setValue(false)
     expect(wrapper.text()).toContain('Aucun lieu pour ces filtres')
