@@ -56,13 +56,15 @@ jobs:
               grep -qF "\"$controle\"" "$modele/ada.json" || { echo "contrôle « $controle » non exigé dans $modele/ada.json"; exit 1; }
             done
           done
-      - name: Accessibilité des pages construites (Emmanuelle, épinglée à un SHA), exigée là où elle tourne
+      - name: Accessibilité des pages construites (Emmanuelle, épinglée à un SHA), exigée là où elle tourne, par la porte unique
         run: |
           for ci in catalogue/*/.github/workflows/ci.yml; do
             modele=${ci%/.github/workflows/ci.yml}
             grep -q 'Carolinedanslesnuages/emmanuelle' "$ci" || continue
             grep -Eq 'uses: Carolinedanslesnuages/emmanuelle@[0-9a-f]{40} # v[0-9.]+$' "$ci" || { echo "$ci : Emmanuelle doit être épinglée à un SHA"; exit 1; }
-            grep -qF '"Accessibilité RGAA (pages construites)"' "$modele/ada.json" || { echo "contrôle d'accessibilité non exigé dans $modele/ada.json"; exit 1; }
+            # Exigée par la porte unique : le job d'accessibilité figure dans « needs » de « check-jobs ».
+            grep -qF '"Check jobs status / Required jobs"' "$modele/ada.json" || { echo "porte unique « Check jobs status / Required jobs » non exigée dans $modele/ada.json"; exit 1; }
+            grep -q '^      - accessibilite$' "$ci" || { echo "$ci : le job « accessibilite » doit figurer dans les « needs » de check-jobs"; exit 1; }
           done
       - name: Contrôles communs identiques dans ADA et le socle des projets
         run: |

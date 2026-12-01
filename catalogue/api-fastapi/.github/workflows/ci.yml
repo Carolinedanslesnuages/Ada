@@ -55,3 +55,16 @@ jobs:
           tar -xzf helm.tgz linux-amd64/helm
           ./linux-amd64/helm lint --strict helm
           ./linux-amd64/helm template verification helm --set ingress.enabled=true --set ingress.host=exemple.gouv.fr > /dev/null
+
+  # Une seule vérification à exiger pour la protection de branche : elle regroupe les jobs ci-dessus.
+  # « needs » liste TOUS les jobs de ce fichier : un job absent pourrait échouer sans bloquer la PR.
+  check-jobs:
+    name: Check jobs status
+    if: ${{ always() }}
+    needs:
+      - api
+      - image
+    uses: dnum-mi/fabnum-cicd/.github/workflows/check-jobs.yml@fcdf649638c865c9b6fb85df12bf25fa9e89d8c6 # v0.25.5
+    with:
+      NEEDS: ${{ toJson(needs) }}
+      ALLOW_SKIPPED: false
