@@ -99,7 +99,7 @@ export function equipSkills(folder, skills) {
 }
 
 /** Launches the agent like the API (isolation options, tools of the phase) and follows what it does. */
-export function launchAgent({ api, settings, phase, instructions, cwd, turns, delayMs = 900_000 }) {
+export function launchAgent({ api, settings, phase, instructions, cwd, turns, delayMs = Number(process.env.BENCH_TIMEOUT_MS) || 900_000 }) {
   const { agent, footprint } = api
   const args = [
     '-p', instructions, '--output-format', 'stream-json', '--verbose', '--model', settings.template, '--max-turns', String(turns),
