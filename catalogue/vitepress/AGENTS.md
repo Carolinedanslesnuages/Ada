@@ -5,6 +5,10 @@ Lu par Codex, OpenCode, Cursor, Copilot, Gemini CLI… ; `CLAUDE.md` l'importe p
 Objectif : __OBJECTIF__
 
 ## Conventions
+- **Gestionnaire et style** (conventions de la Fabrique numérique) : **pnpm** (`pnpm add <paquet>`,
+  version exacte grâce à `.npmrc`, verrou `pnpm-lock.yaml` ; jamais `npm install`). pnpm n'accepte que
+  les paquets déclarés : un paquet importé figure dans `package.json`. `@antfu/eslint-config` vérifie et
+  met en forme (pas de Prettier) : `pnpm format` corrige.
 - **Une page = un fichier Markdown** du dossier `site/` ; son adresse suit son chemin
   (`site/guide/demarrer.md` → `/guide/demarrer`). Toute nouvelle page est ajoutée au menu
   (`themeConfig.sidebar` de `site/.vitepress/config.mts`).
@@ -26,7 +30,7 @@ Objectif : __OBJECTIF__
 - Un lien dit où il mène, jamais « cliquez ici » ; un tableau a une ligne d'en-têtes.
 - Jamais d'information par la couleur seule.
 
-Vérifié automatiquement : `npm run build && npm run verifier:accessibilite` passe axe-core sur
+Vérifié automatiquement : `pnpm build && pnpm verifier:accessibilite` passe axe-core sur
 chaque page construite (la CI échoue sinon). Le reste se vérifie à la main et se note dans la
 fiche de relecture. Référentiel complet : `ressources/accessibilite/rgaa-4.1.2/README.md`.
 
@@ -40,11 +44,12 @@ passer une PR : on le corrige.
 ## Commandes
 | Action | Commande |
 |---|---|
-| Installer | `npm install` |
-| Lancer | `npm run dev` |
-| Tests | `npm run test:unit -- --run` |
-| Lint / types | `npx oxlint . && npx eslint . && npm run type-check` |
-| Construire et vérifier | `npm run build && npm run verifier:accessibilite` |
+| Installer | `pnpm install` |
+| Lancer | `pnpm dev` |
+| Tests | `pnpm test:unit --run` |
+| Lint / types | `pnpm lint && pnpm type-check` |
+| Corriger le style | `pnpm format` |
+| Construire et vérifier | `pnpm build && pnpm verifier:accessibilite` |
 
 ## Messages de commit (release-please)
 Conventional Commits, versions SemVer calculées par release-please (jamais à la main) :

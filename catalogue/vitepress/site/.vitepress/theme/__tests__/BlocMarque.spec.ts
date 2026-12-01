@@ -3,7 +3,7 @@ import axe from 'axe-core'
 import { describe, expect, it } from 'vitest'
 import BlocMarque from '../BlocMarque.vue'
 
-describe('Bloc-marque', () => {
+describe('bloc-marque', () => {
   it('affiche « République française », décoratif pour les lecteurs d’écran (le nom du site suit)', async () => {
     const wrapper = mount(BlocMarque, { attachTo: document.body })
     expect(wrapper.text()).toBe('Républiquefrançaise')
