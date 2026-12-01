@@ -3,14 +3,14 @@
     "target": "ES2024",
     "module": "nodenext",
     "moduleResolution": "nodenext",
+    "types": ["node"],
     "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true,
-    "noEmit": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "skipLibCheck": true,
-    "types": ["node"]
+    "noEmit": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true
   },
   "include": ["src", "test"]
 }
