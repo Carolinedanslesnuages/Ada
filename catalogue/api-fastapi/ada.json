@@ -8,7 +8,6 @@
     "docker-compose.yml",
     "docs/adr/0001-choix-de-la-stack.md",
     "docs/adr/README.md",
-    "pyproject.toml",
     "app/__init__.py",
     "app/main.py",
     "tests/test_sante.py",
