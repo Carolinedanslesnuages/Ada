@@ -8,8 +8,8 @@
 ## Lancer le projet
 | Action | Commande |
 |---|---|
-| Lancer l'API | `cd api && npm run start:dev` |
-| Lancer le front | `cd front && npm run dev` |
+| Lancer l'API | `cd api && pnpm start:dev` |
+| Lancer le front | `cd front && pnpm dev` |
 
 ## Stories réalisées
 _(aucune pour l'instant)_
