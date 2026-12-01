@@ -27,7 +27,7 @@
     "Taille des fichiers (une responsabilité par fichier)"
   ],
   "controles": [
-    "cd /app/api && npm run lint && npm test && npm run test:e2e && npm run build"
+    "cd /app/api && pnpm lint && pnpm test && pnpm test:e2e && pnpm build"
   ],
   "apercu": {
     "image": "node:24-bookworm",
@@ -39,7 +39,7 @@
       "cd /app/api && if [ -d prisma/migrations ]; then npx prisma migrate deploy; fi"
     ],
     "arrierePlan": [],
-    "principal": "cd /app/api && npm run start:dev",
+    "principal": "cd /app/api && pnpm start:dev",
     "port": 3000
   },
   "deploiement": {
