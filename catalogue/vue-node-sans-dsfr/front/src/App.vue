@@ -7,7 +7,9 @@ import { RouterLink, RouterView } from 'vue-router'
   <header class="entete">
     <div class="conteneur">
       <RouterLink to="/" class="nom-service">__NOM_PROJET__</RouterLink>
-      <p class="baseline">__BASELINE__</p>
+      <p class="baseline">
+        __BASELINE__
+      </p>
     </div>
   </header>
   <main id="contenu" class="conteneur contenu" tabindex="-1">
