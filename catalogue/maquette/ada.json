@@ -23,7 +23,7 @@
     "Taille des fichiers (une responsabilité par fichier)"
   ],
   "controles": [
-    "cd /app && npx oxlint . && npx eslint . && npm run type-check && npm run test:unit -- --run && npm run build-only"
+    "cd /app && pnpm lint && pnpm type-check && pnpm test:unit --run && pnpm build-only"
   ],
   "apercu": {
     "npm": [
