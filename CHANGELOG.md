@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.7.0](https://github.com/Carolinedanslesnuages/Ada/compare/v0.6.0...v0.7.0) (2026-12-01)
+
+
+### Features
+
+* **bench:** délai de réalisation réglable par BENCH_TIMEOUT_MS ([#186](https://github.com/Carolinedanslesnuages/Ada/issues/186)) ([8aa0bc9](https://github.com/Carolinedanslesnuages/Ada/commit/8aa0bc9f6e3cf37b18de23cf548909680c75a341))
+* **catalogue:** api-fastapi avec uv et Ruff aligné sur les conventions de la Fabnum ([#199](https://github.com/Carolinedanslesnuages/Ada/issues/199)) ([f1a4e81](https://github.com/Carolinedanslesnuages/Ada/commit/f1a4e81570a81ed5309bcf388d1c2e9e904720ff))
+* **catalogue:** api-nest avec pnpm et la configuration ESLint de la Fabnum ([#190](https://github.com/Carolinedanslesnuages/Ada/issues/190)) ([0d3025e](https://github.com/Carolinedanslesnuages/Ada/commit/0d3025e2fe39f89b17c303726caeede6a7490b0a))
+* **catalogue:** carte avec pnpm et la configuration ESLint de la Fabnum ([#192](https://github.com/Carolinedanslesnuages/Ada/issues/192)) ([4c632c9](https://github.com/Carolinedanslesnuages/Ada/commit/4c632c9e56b54d0dbbde347a1b5856ef09d16b38))
+* **catalogue:** composant avec pnpm et la configuration ESLint de la Fabnum ([#193](https://github.com/Carolinedanslesnuages/Ada/issues/193)) ([cfd163b](https://github.com/Carolinedanslesnuages/Ada/commit/cfd163bb4c929baa5b8f2516d62672c9b845798b))
+* **catalogue:** django avec pnpm et la configuration ESLint de la Fabnum ([#200](https://github.com/Carolinedanslesnuages/Ada/issues/200)) ([59f8da6](https://github.com/Carolinedanslesnuages/Ada/commit/59f8da653b8bac6aeb4c5e79a5f7f97f597243a4))
+* **catalogue:** extension avec pnpm et la configuration ESLint de la Fabnum ([#195](https://github.com/Carolinedanslesnuages/Ada/issues/195)) ([42fef29](https://github.com/Carolinedanslesnuages/Ada/commit/42fef29d565cfc80a471d4e677fadce096277175))
+* **catalogue:** formulaire avec pnpm et la configuration ESLint de la Fabnum ([#189](https://github.com/Carolinedanslesnuages/Ada/issues/189)) ([c631f6c](https://github.com/Carolinedanslesnuages/Ada/commit/c631f6ccea9de57955227952cba8c29c38159006))
+* **catalogue:** maquette avec pnpm et la configuration ESLint de la Fabnum ([#191](https://github.com/Carolinedanslesnuages/Ada/issues/191)) ([c8c4008](https://github.com/Carolinedanslesnuages/Ada/commit/c8c4008691b24d7d22cc6afa436431bce4823459))
+* **catalogue:** nuxt avec pnpm et la configuration ESLint de la Fabnum ([#197](https://github.com/Carolinedanslesnuages/Ada/issues/197)) ([809c605](https://github.com/Carolinedanslesnuages/Ada/commit/809c605793bad3f953028ff81af5356da707bee1))
+* **catalogue:** pwa avec pnpm et la configuration ESLint de la Fabnum ([#194](https://github.com/Carolinedanslesnuages/Ada/issues/194)) ([e31cc0d](https://github.com/Carolinedanslesnuages/Ada/commit/e31cc0d48f48af1a1e29a57e15e35c84c2fd974c))
+* **catalogue:** quiz avec pnpm et la configuration ESLint de la Fabnum ([#196](https://github.com/Carolinedanslesnuages/Ada/issues/196)) ([5f3fba4](https://github.com/Carolinedanslesnuages/Ada/commit/5f3fba41a1e3a3052b88ef7fa3712a3ba8a4ad20))
+* **catalogue:** traitement-python avec pnpm et la configuration ESLint de la Fabnum ([#201](https://github.com/Carolinedanslesnuages/Ada/issues/201)) ([5138e03](https://github.com/Carolinedanslesnuages/Ada/commit/5138e0311729d909d0dcb988334c4bb302f68716))
+* **catalogue:** une seule vérification exigée par modèle (Check jobs status, fabnum-cicd) ([#203](https://github.com/Carolinedanslesnuages/Ada/issues/203)) ([c224419](https://github.com/Carolinedanslesnuages/Ada/commit/c224419460cb3825b7e705eb25034070e8d4fb9e))
+* **catalogue:** vitepress avec pnpm et la configuration ESLint de la Fabnum ([#198](https://github.com/Carolinedanslesnuages/Ada/issues/198)) ([7107ccf](https://github.com/Carolinedanslesnuages/Ada/commit/7107ccfbc6941dc39b7353fb57463a8e38557982))
+* **catalogue:** vue-node avec pnpm et la configuration ESLint de la Fabnum ([#187](https://github.com/Carolinedanslesnuages/Ada/issues/187)) ([5bc5170](https://github.com/Carolinedanslesnuages/Ada/commit/5bc5170c2f5070718ce1f2e3b35530d2f33f7e14))
+* **catalogue:** vue-node-sans-dsfr avec pnpm et la configuration ESLint de la Fabnum ([#188](https://github.com/Carolinedanslesnuages/Ada/issues/188)) ([0d748cb](https://github.com/Carolinedanslesnuages/Ada/commit/0d748cba3b6c859d5d0bedc71051b399ab5709da))
+
 ## [0.6.0](https://github.com/Carolinedanslesnuages/Ada/compare/v0.5.0...v0.6.0) (2026-11-30)
 
 
