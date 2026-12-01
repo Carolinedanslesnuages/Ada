@@ -9,7 +9,7 @@
 ## Lancer le projet
 | Action | Commande |
 |---|---|
-| Lancer | `npm run dev` |
+| Lancer | `pnpm dev` |
 
 ## Stories réalisées
 _(aucune pour l'instant)_
