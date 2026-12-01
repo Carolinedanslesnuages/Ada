@@ -1,0 +1,46 @@
+name: cd
+
+# Image de production du projet, construite et publiée sur GHCR (registre de GitHub) à chaque fusion
+# dans main : workflows communs build-docker et scan-trivy de la Fabnum. C'est le registre du POC ;
+# Cloud Pi Native viendra avec le déploiement réel (.gitlab-ci-dso.yml, quand le modèle en a un).
+# Le scan de l'image signale les failles HIGH et CRITICAL dans l'onglet Security sans bloquer.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  image:
+    name: Image (construction, publication)
+    uses: dnum-mi/fabnum-cicd/.github/workflows/build-docker.yml@fcdf649638c865c9b6fb85df12bf25fa9e89d8c6 # v0.25.5
+    permissions:
+      packages: write
+      contents: read
+    with:
+      IMAGE_NAME: ghcr.io/${{ github.repository }}/application
+      IMAGE_TAG: main
+      IMAGE_CONTEXT: ./
+      IMAGE_DOCKERFILE: ./Dockerfile
+      TAG_SHORT_SHA: true
+      LATEST_TAG: true
+      BUILD_AMD64: true
+      BUILD_ARM64: false
+      BUILD_ARGS: COMMIT=${{ github.sha }}
+      CACHE: true
+
+  scan-image:
+    name: Vulnérabilités de l'image (application)
+    needs:
+      - image
+    uses: dnum-mi/fabnum-cicd/.github/workflows/scan-trivy.yml@fcdf649638c865c9b6fb85df12bf25fa9e89d8c6 # v0.25.5
+    permissions:
+      contents: read
+      security-events: write
+      packages: read
+      pull-requests: write
+    with:
+      IMAGE: ${{ needs.image.outputs.image }}:main
+      CATEGORY: image-application
+      SEVERITY: HIGH,CRITICAL
+      FAIL_ON_ERROR: false
