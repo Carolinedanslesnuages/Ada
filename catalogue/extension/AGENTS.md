@@ -13,6 +13,10 @@ accessible (`src/style.css`).
   ou fait, en toutes lettres (`ongletActif`, `reglages`, `violation`), jamais `el`, `x`, `s`,
   `tmp`, `data2`. Seuls les noms imposés par les bibliothèques restent tels quels (`vi`,
   `expect`, `chrome`…). Contrôlé par le lint (`id-length`, 3 caractères minimum) : la CI échoue sinon.
+- **Gestionnaire et style** (conventions de la Fabrique numérique) : **pnpm** (`pnpm add <paquet>`,
+  version exacte grâce à `.npmrc`, verrou `pnpm-lock.yaml` ; jamais `npm install`). pnpm n'accepte que
+  les paquets déclarés : un paquet importé figure dans `package.json`. `@antfu/eslint-config` vérifie et
+  met en forme (pas de Prettier) : `pnpm format` corrige.
 - Structure :
   - `public/manifest.json` : déclaration de l'extension (nom, permissions, fenêtre, arrière-plan) ;
   - `index.html` + `src/App.vue` : la fenêtre qui s'ouvre au clic sur l'icône (Vue 3, `<script setup lang="ts">`) ;
@@ -74,13 +78,14 @@ passer une PR : on le corrige.
 ## Commandes
 | Action | Commande |
 |---|---|
-| Lancer (fenêtre seule, sans les fonctions du navigateur) | `npm run dev` |
-| Construire l'extension | `npm run build-only` → dossier `dist/` |
+| Lancer (fenêtre seule, sans les fonctions du navigateur) | `pnpm dev` |
+| Construire l'extension | `pnpm build-only` → dossier `dist/` |
 | Essayer dans Chrome ou Edge | `chrome://extensions` → Mode développeur → « Charger l'extension non empaquetée » → `dist/` |
 | Essayer dans Firefox | `about:debugging#/runtime/this-firefox` → « Charger un module temporaire » → `dist/manifest.json` |
-| Tests | `npm run test:unit -- --run` |
-| Lint | `npx oxlint . && npx eslint .` |
-| Types et compilation | `npm run type-check && npm run build-only` |
+| Tests | `pnpm test:unit --run` |
+| Lint | `pnpm lint` |
+| Corriger le style | `pnpm format` |
+| Types et compilation | `pnpm type-check && pnpm build-only` |
 
 ## Messages de commit (release-please)
 Conventional Commits, versions SemVer calculées par release-please (jamais à la main) :

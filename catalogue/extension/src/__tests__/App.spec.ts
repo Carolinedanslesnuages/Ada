@@ -1,17 +1,17 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '@/App.vue'
 import { violationsAccessibilite } from './accessibilite'
 import { simulerChromeStorage } from './donnees'
 
-const monter = async () => {
+async function monter () {
   const wrapper = mount(App, { attachTo: document.body })
   await flushPromises()
   return wrapper
 }
 
-describe('Fenêtre de l’extension', () => {
+describe('fenêtre de l’extension', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -19,7 +19,9 @@ describe('Fenêtre de l’extension', () => {
   })
 
   it('affiche le nom de l’extension et son réglage d’activation', async () => {
-    simulerChromeStorage({ reglages: { active: false } })
+    simulerChromeStorage({
+      reglages: { active: false },
+    })
     const wrapper = await monter()
     expect(wrapper.find('h1').text()).toBe('__NOM_PROJET__')
     expect((wrapper.find('#activation').element as HTMLInputElement).checked).toBe(false)
@@ -31,7 +33,9 @@ describe('Fenêtre de l’extension', () => {
     const wrapper = await monter()
     await wrapper.find('#activation').setValue(false)
     await flushPromises()
-    expect(memoire).toEqual({ reglages: { active: false } })
+    expect(memoire).toEqual({
+      reglages: { active: false },
+    })
     expect(wrapper.find('[role="status"]').text()).toBe('Extension désactivée.')
     wrapper.unmount()
   })
