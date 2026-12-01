@@ -17,7 +17,10 @@ class Command(BaseCommand):
     def handle(self, *args: Any, **options: Any) -> None:
         fichier = settings.FICHIER_COMPTE_APERCU
         utilisateurs = get_user_model()
-        if fichier.is_file() and utilisateurs.objects.filter(username=IDENTIFIANT).exists():
+        if (
+            fichier.is_file()
+            and utilisateurs.objects.filter(username=IDENTIFIANT).exists()
+        ):
             self.stdout.write("Compte de l'aperçu déjà prêt")
             return
         mot_de_passe = secrets.token_urlsafe(12)

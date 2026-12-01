@@ -33,14 +33,21 @@ class CompteApercuTests(TestCase):
             fichier = Path(dossier) / ".apercu" / "compte.txt"
             with override_settings(FICHIER_COMPTE_APERCU=fichier, DEBUG=True):
                 call_command("compte_apercu")
-                identifiant, _, mot_de_passe = fichier.read_text(encoding="utf-8").strip().partition(":")
+                identifiant, _, mot_de_passe = (
+                    fichier.read_text(encoding="utf-8").strip().partition(":")
+                )
                 self.assertEqual(identifiant, "po")
                 self.assertTrue(self.client.login(username="po", password=mot_de_passe))
                 call_command("compte_apercu")
-                self.assertEqual(fichier.read_text(encoding="utf-8").strip().partition(":")[2], mot_de_passe)
+                self.assertEqual(
+                    fichier.read_text(encoding="utf-8").strip().partition(":")[2],
+                    mot_de_passe,
+                )
                 self.assertContains(self.client.get(reverse("accueil")), mot_de_passe)
             with override_settings(FICHIER_COMPTE_APERCU=fichier, DEBUG=False):
-                self.assertNotContains(self.client.get(reverse("accueil")), mot_de_passe)
+                self.assertNotContains(
+                    self.client.get(reverse("accueil")), mot_de_passe
+                )
 
 
 class AdministrationDemandesTests(TestCase):
@@ -50,7 +57,9 @@ class AdministrationDemandesTests(TestCase):
         )
         self.client.force_login(administrateur)
         Demande.objects.create(titre="Badge perdu", demandeur="Camille")
-        Demande.objects.create(titre="Écran cassé", demandeur="Lou", statut=Demande.Statut.TRAITEE)
+        Demande.objects.create(
+            titre="Écran cassé", demandeur="Lou", statut=Demande.Statut.TRAITEE
+        )
         liste = self.client.get("/admin/gestion/demande/?q=badge")
         self.assertContains(liste, "Badge perdu")
         self.assertNotContains(liste, "Écran cassé")

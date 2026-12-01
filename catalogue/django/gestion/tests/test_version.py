@@ -17,7 +17,9 @@ class VersionTests(TestCase):
     def test_sert_le_fichier_de_l_image_tel_quel(self) -> None:
         with tempfile.TemporaryDirectory() as dossier:
             fichier = Path(dossier) / "version.json"
-            fichier.write_text(json.dumps({"version": "1.2.0", "commit": "abc"}), encoding="utf-8")
+            fichier.write_text(
+                json.dumps({"version": "1.2.0", "commit": "abc"}), encoding="utf-8"
+            )
             with override_settings(VERSION_JSON=fichier):
                 reponse = self.client.get("/__version__")
         self.assertEqual(reponse.json(), {"version": "1.2.0", "commit": "abc"})
