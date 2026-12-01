@@ -1,11 +1,11 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, describe, expect, it } from 'vitest'
 import App from '~/app.vue'
-import Accueil from '~/pages/index.vue'
 import Accessibilite from '~/pages/accessibilite.vue'
+import Accueil from '~/pages/index.vue'
 import { violationsAccessibilite } from './accessibilite'
 
-describe('Pages du site', () => {
+describe('pages du site', () => {
   afterEach(() => {
     document.body.innerHTML = ''
   })

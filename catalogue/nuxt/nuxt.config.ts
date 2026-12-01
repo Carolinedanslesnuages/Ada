@@ -7,8 +7,12 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'fr' },
       titleTemplate: '%s — __NOM_PROJET__',
-      meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
-      link: [{ rel: 'icon', href: '/favicon.ico' }],
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      ],
+      link: [
+        { rel: 'icon', href: '/favicon.ico' },
+      ],
     },
   },
   css: [
@@ -16,10 +20,20 @@ export default defineNuxtConfig({
     '@gouvfr/dsfr/dist/utility/icons/icons.min.css',
     '@gouvminint/vue-dsfr/dist/vue-dsfr.css',
   ],
-  build: { transpile: ['@gouvminint/vue-dsfr'] },
+  build: {
+    transpile: ['@gouvminint/vue-dsfr'],
+  },
   // Le DSFR contient des media queries réservées à Internet Explorer que le minificateur refuse.
-  vite: { css: { lightningcss: { errorRecovery: true } } },
+  vite: {
+    css: {
+      lightningcss: { errorRecovery: true },
+    },
+  },
   modules: ['@nuxt/test-utils/module'],
   // La route de version est générée avec les pages, comme un fichier (contrat repo-version-json).
-  nitro: { prerender: { routes: ['/__version__'] } },
+  nitro: {
+    prerender: {
+      routes: ['/__version__'],
+    },
+  },
 })

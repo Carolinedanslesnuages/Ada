@@ -1,8 +1,12 @@
 {
   "name": "site",
+  "type": "module",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
+  "packageManager": "pnpm@12.20.0",
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  },
   "scripts": {
     "dev": "nuxt dev",
     "generate": "nuxt generate",
@@ -11,7 +15,8 @@
     "test:unit": "vitest",
     "type-check": "nuxt typecheck",
     "verifier:accessibilite": "node scripts/verifier-accessibilite.mjs",
-    "lint": "oxlint . && eslint ."
+    "lint": "eslint .",
+    "format": "eslint . --fix"
   },
   "dependencies": {
     "@gouvfr/dsfr": "1.14.4",
@@ -21,32 +26,17 @@
     "vue": "3.5.45"
   },
   "devDependencies": {
+    "@antfu/eslint-config": "10.0.0",
     "@nuxt/test-utils": "4.3.4",
     "@types/jsdom": "30.0.0",
     "@types/node": "26.6.6",
-    "@vitest/eslint-plugin": "1.6.28",
-    "@vue/eslint-config-typescript": "14.9.0",
     "@vue/test-utils": "2.6.0",
     "axe-core": "4.14.1",
     "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-oxlint": "1.82.0",
-    "eslint-plugin-vue": "10.11.1",
     "eslint-plugin-vuejs-accessibility": "2.6.3",
-    "globals": "17.14.0",
-    "jiti": "2.7.0",
     "jsdom": "31.0.1",
-    "oxlint": "1.82.0",
-    "prettier": "3.9.6",
     "typescript": "6.0.3",
     "vitest": "5.1.0",
-    "vue-eslint-parser": "10.4.2",
     "vue-tsc": "3.3.14"
-  },
-  "engines": {
-    "node": "^22.18.0 || >=24.12.0"
-  },
-  "overrides": {
-    "minimatch": "11.0.8"
   }
 }

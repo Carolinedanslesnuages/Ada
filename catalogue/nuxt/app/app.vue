@@ -4,7 +4,9 @@ const liensEvitement = [
   { id: 'contenu', text: 'Contenu' },
   { id: 'pied-de-page', text: 'Pied de page' },
 ]
-const liensPiedDePage = [{ label: 'Accessibilité : non conforme', to: '/accessibilite' }]
+const liensPiedDePage = [
+  { label: 'Accessibilité : non conforme', to: '/accessibilite' },
+]
 </script>
 
 <template>
