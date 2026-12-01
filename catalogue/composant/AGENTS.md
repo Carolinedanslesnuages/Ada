@@ -12,6 +12,10 @@ l'État** ni DSFR à l'intérieur : la page hôte a la sienne.
 - **Noms explicites** : chaque variable, fonction, paramètre ou classe dit ce qu'il contient
   ou fait, en toutes lettres (`elementChoisi`, `resultats`), jamais `el`, `x`, `s`, `tmp`.
   Contrôlé par le lint (`id-length`, 3 caractères minimum) : la CI échoue sinon.
+- **Gestionnaire et style** (conventions de la Fabrique numérique) : **pnpm** (`pnpm add <paquet>`,
+  version exacte grâce à `.npmrc`, verrou `pnpm-lock.yaml` ; jamais `npm install`). pnpm n'accepte que
+  les paquets déclarés : un paquet importé figure dans `package.json`. `@antfu/eslint-config` vérifie et
+  met en forme (pas de Prettier) : `pnpm format` corrige.
 - Structure :
   - `src/components/RechercheListe.ce.vue` : le composant (`.ce.vue` = web component, styles
     isolés dans le Shadow DOM) ; un autre composant interne s'importe normalement ;
@@ -70,10 +74,11 @@ passer une PR : on le corrige.
 ## Commandes
 | Action | Commande |
 |---|---|
-| Page de démonstration | `npm run dev` |
-| Tests | `npm run test:unit -- --run` |
-| Lint | `npx oxlint . && npx eslint .` |
-| Types et construction | `npm run type-check && npm run build-only` → `dist/composant.js` |
+| Page de démonstration | `pnpm dev` |
+| Tests | `pnpm test:unit --run` |
+| Lint | `pnpm lint` |
+| Corriger le style | `pnpm format` |
+| Types et construction | `pnpm type-check && pnpm build-only` → `dist/composant.js` |
 
 ## Messages de commit (release-please)
 Conventional Commits, versions SemVer calculées par release-please (jamais à la main) :

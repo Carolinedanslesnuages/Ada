@@ -8,8 +8,8 @@
 ## Lancer le projet
 | Action | Commande |
 |---|---|
-| Page de démonstration | `npm run dev` |
-| Construire | `npm run build-only` (fichier `dist/composant.js`, voir README) |
+| Page de démonstration | `pnpm dev` |
+| Construire | `pnpm build-only` (fichier `dist/composant.js`, voir README) |
 
 ## Stories réalisées
 _(aucune pour l'instant)_

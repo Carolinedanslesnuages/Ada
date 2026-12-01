@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { annonceResultats, lireElements, rechercher } from '../recherche'
 
-describe('Règles du composant', () => {
+describe('règles du composant', () => {
   it('lit la liste en JSON ou séparée par des points-virgules, sans éléments vides', () => {
     expect(lireElements('["Lyon", " Lille ", ""]')).toEqual(['Lyon', 'Lille'])
     expect(lireElements('Lyon; Lille;;Nantes')).toEqual(['Lyon', 'Lille', 'Nantes'])
