@@ -20,8 +20,7 @@
     "Commits (Conventional Commits) / Lint commit messages",
     "Workflows (zizmor) / Audit workflows with zizmor",
     "Configuration (Trivy) / Scan config files vulnerabilities",
-    "API (lint, tests, compilation)",
-    "Image et chart (construction, helm lint)",
+    "Check jobs status / Required jobs",
     "Dépendances (paquet réel, version exacte, licence)",
     "Titre de PR (Conventional Commits, semver)",
     "Taille des fichiers (une responsabilité par fichier)"
