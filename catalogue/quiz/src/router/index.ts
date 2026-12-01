@@ -3,7 +3,9 @@ import QuizView from '../views/QuizView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [{ path: '/', name: 'quiz', component: QuizView }],
+  routes: [
+    { path: '/', name: 'quiz', component: QuizView },
+  ],
 })
 
 // Titre de page qui dit où l'on est (RGAA 8.6).
