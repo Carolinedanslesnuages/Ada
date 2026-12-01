@@ -28,8 +28,9 @@ Objectif : __OBJECTIF__
   route déplacée) : à éviter ; sinon le signaler, et le commit le dit (`feat!:`).
 - Tout critère d'acceptation se traduit par au moins un test pytest (`tests/test_<domaine>.py`,
   client `TestClient`), réponses d'erreur comprises.
-- Dépendances : versions figées dans `requirements.txt` (application) et
-  `requirements-dev.txt` (outils) ; une nouvelle dépendance est justifiée dans la fiche.
+- Dépendances : **uv** (conventions de la Fabrique numérique). Versions exactes dans `pyproject.toml`
+  (application et groupe `dev`), verrou `uv.lock` ; `uv add <paquet>==<version>` ajoute une dépendance
+  (jamais `pip install`) ; une nouvelle dépendance est justifiée dans la fiche.
 
 ## Déploiement
 - `Dockerfile` : image de production de l'API (FastAPI), utilisateur sans privilèges, comme
@@ -51,12 +52,13 @@ Objectif : __OBJECTIF__
 
 | Action | Commande | Équivalent |
 |---|---|---|
-| Installer | `make install` | `python3.13 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`, `cp .env.example .env` |
-| Base de données | `make migrate` | `docker compose up -d --wait db` puis `.venv/bin/alembic upgrade head` |
-| Lancer l'API | `make dev` | `.venv/bin/uvicorn app.main:app --reload` (documentation : http://localhost:8000/api/docs) |
-| Tests | `make test` | `.venv/bin/pytest` |
-| Lint et format | `make lint` | `.venv/bin/ruff check . && .venv/bin/ruff format --check .` |
-| Tous les contrôles | `make check` | lint, tests, puis `.venv/bin/mypy app` |
+| Installer | `make install` | `uv sync`, `cp .env.example .env` |
+| Base de données | `make migrate` | `docker compose up -d --wait db` puis `uv run alembic upgrade head` |
+| Lancer l'API | `make dev` | `uv run uvicorn app.main:app --reload` (documentation : http://localhost:8000/api/docs) |
+| Tests | `make test` | `uv run pytest` |
+| Lint et format | `make lint` | `uv run ruff check . && uv run ruff format --check .` |
+| Corriger le style | `make format` | `uv run ruff check --fix . && uv run ruff format .` |
+| Tous les contrôles | `make check` | lint, tests, puis `uv run mypy app` |
 | Tout lancer comme en production | `make up` (arrêt : `make down`) | `docker compose up -d --build --wait` : http://localhost:8000/api/docs |
 
 ## Messages de commit (release-please)

@@ -74,6 +74,8 @@ for (const source of [socle, dossier]) {
     copyFileSync(join(source, fichier), join(projet, fichier))
   }
 }
+// Un dépôt Git, comme chez le PO : Ruff et les autres outils lisent .gitignore (environnements de vérification).
+execFileSync('git', ['init', '-q'], { cwd: projet })
 const venv = join(projet, '.venv-verification')
 // pnpm (projets avec pnpm-lock.yaml) est installé dans ce dossier du projet jetable, puis ajouté au PATH.
 const dossierPnpm = join(projet, '.pnpm-verification')
