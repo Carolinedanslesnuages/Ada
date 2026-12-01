@@ -51,12 +51,13 @@ Objectif : __OBJECTIF__
 
 | Action | Commande | Équivalent |
 |---|---|---|
-| Installer | `make install` | `cp api/.env.example api/.env`, `cd api && npm ci` |
+| Installer | `make install` | `cp api/.env.example api/.env`, `cd api && pnpm install --frozen-lockfile` |
 | Base de données | `make migrate` | `docker compose up -d --wait db` puis, s'il y a des migrations, `cd api && npx prisma migrate deploy` |
-| Lancer l'API | `make dev` | `cd api && npm run start:dev` (port 3000 ; documentation : http://localhost:3000/api/docs) |
-| Tests | `make test` | `cd api && npm test && npm run test:e2e` |
-| Lint | `make lint` | `cd api && npm run lint` |
-| Tous les contrôles | `make check` | lint, tests, puis `cd api && npm run build` |
+| Lancer l'API | `make dev` | `cd api && pnpm start:dev` (port 3000 ; documentation : http://localhost:3000/api/docs) |
+| Tests | `make test` | `cd api && pnpm test && pnpm test:e2e` |
+| Lint | `make lint` | `cd api && pnpm lint` |
+| Corriger le style | `make format` | `cd api && pnpm format` |
+| Tous les contrôles | `make check` | lint, tests, puis `cd api && pnpm build` |
 | Tout lancer comme en production | `make up` (arrêt : `make down`) | `docker compose up -d --build --wait` : http://localhost:3000/api/docs |
 
 ## Messages de commit (release-please)
