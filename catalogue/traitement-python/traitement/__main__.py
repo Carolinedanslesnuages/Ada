@@ -25,8 +25,12 @@ def principal(arguments: list[str]) -> int:
     ecrire_csv(Path("donnees/sortie") / entree.name, resultat.retenues)
     rapport = Path("rapport/index.html")
     rapport.parent.mkdir(parents=True, exist_ok=True)
-    rapport.write_text(rapport_html(TITRE, entree.name, resultat, datetime.now()), encoding="utf-8")
-    print(f"{len(resultat.retenues)} ligne(s) retenue(s), {len(resultat.ecartees)} écartée(s) : {rapport}")
+    rapport.write_text(
+        rapport_html(TITRE, entree.name, resultat, datetime.now()), encoding="utf-8"
+    )
+    print(
+        f"{len(resultat.retenues)} ligne(s) retenue(s), {len(resultat.ecartees)} écartée(s) : {rapport}"
+    )
     return 0
 
 

@@ -2,12 +2,18 @@ from traitement.regles import nettoyer, raison_de_rejet, traiter
 
 
 def test_nettoie_les_espaces_et_met_le_nom_en_majuscules() -> None:
-    assert nettoyer({" nom ": " Martin ", "prenom": " Camille"}) == {"nom": "MARTIN", "prenom": "Camille"}
+    assert nettoyer({" nom ": " Martin ", "prenom": " Camille"}) == {
+        "nom": "MARTIN",
+        "prenom": "Camille",
+    }
 
 
 def test_ecarte_une_adresse_absente_ou_invalide_avec_sa_raison() -> None:
     assert raison_de_rejet({"courriel": ""}) == "adresse électronique absente"
-    assert raison_de_rejet({"courriel": "sacha@exemple"}) == "adresse électronique invalide « sacha@exemple »"
+    assert (
+        raison_de_rejet({"courriel": "sacha@exemple"})
+        == "adresse électronique invalide « sacha@exemple »"
+    )
     assert raison_de_rejet({"courriel": "alex@exemple.fr"}) is None
 
 

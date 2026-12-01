@@ -9,7 +9,9 @@ from traitement.lecture import lire_csv
 from traitement.regles import Resultat
 
 
-def test_traitement_complet_du_fichier_exemple(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_traitement_complet_du_fichier_exemple(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     exemple = Path("donnees/entree/inscriptions.csv").resolve()
     monkeypatch.chdir(tmp_path)
     assert principal([str(exemple)]) == 0
@@ -20,7 +22,9 @@ def test_traitement_complet_du_fichier_exemple(tmp_path: Path, monkeypatch: pyte
     assert "Lignes écartées : <strong>2</strong>" in rapport
 
 
-def test_fichier_absent_message_clair(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_fichier_absent_message_clair(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     assert principal([str(tmp_path / "absent.csv")]) == 1
     assert "Fichier introuvable" in capsys.readouterr().err
 
@@ -36,4 +40,6 @@ def test_rapport_accessible_et_sans_injection_html() -> None:
 
 
 def test_aucune_ligne_ecartee() -> None:
-    assert "Aucune ligne écartée." in rapport_html("Essai", "a.csv", Resultat(), datetime(2026, 1, 2))
+    assert "Aucune ligne écartée." in rapport_html(
+        "Essai", "a.csv", Resultat(), datetime(2026, 1, 2)
+    )
