@@ -1,24 +1,31 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import VueDsfr from '@gouvminint/vue-dsfr'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import VueDsfr from '@gouvminint/vue-dsfr'
-import QuizView from '../QuizView.vue'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { violationsAccessibilite } from '@/__tests__/accessibilite'
+import QuizView from '../QuizView.vue'
 
-const monter = () => mount(QuizView, { global: { plugins: [VueDsfr] }, attachTo: document.body })
-const bouton = (wrapper: ReturnType<typeof monter>, texte: string) => wrapper.findAll('button').find((element) => element.text().includes(texte))!
+function monter () {
+  return mount(QuizView, {
+    global: {
+      plugins: [VueDsfr],
+    },
+    attachTo: document.body,
+  })
+}
+const bouton = (wrapper: ReturnType<typeof monter>, texte: string) => wrapper.findAll('button').find(element => element.text().includes(texte))!
 
 /** Répond à la question en cours en cliquant les choix donnés (par leur texte). */
-async function repondre(wrapper: ReturnType<typeof monter>, textes: string[]) {
+async function repondre (wrapper: ReturnType<typeof monter>, textes: string[]) {
   for (const texte of textes) {
-    const etiquette = wrapper.findAll('label').find((element) => element.text().startsWith(texte))!
+    const etiquette = wrapper.findAll('label').find(element => element.text().startsWith(texte))!
     await wrapper.find(`#${etiquette.attributes('for')}`).trigger('click')
   }
   await wrapper.find('form').trigger('submit')
   await flushPromises()
 }
 
-describe('Parcours du quiz', () => {
+describe('parcours du quiz', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => {
     document.body.innerHTML = ''
@@ -56,7 +63,7 @@ describe('Parcours du quiz', () => {
     expect(wrapper.find('legend').text()).toContain('(plusieurs réponses possibles)')
     await repondre(wrapper, ['Seulement une bordure rouge'])
     expect(wrapper.text()).toContain('Ce n’est pas la bonne réponse')
-    expect(wrapper.text()).toContain('La bonne réponse : Un message écrit qui explique l’erreur'.replace('’', "'"))
+    expect(wrapper.text()).toContain('La bonne réponse : Un message écrit qui explique l’erreur'.replace('’', '\''))
     expect(await violationsAccessibilite(document.body)).toEqual([])
     await wrapper.find('form').trigger('submit')
     await flushPromises()
@@ -69,7 +76,7 @@ describe('Parcours du quiz', () => {
     expect(wrapper.find('h2').text()).toBe('Votre résultat')
     expect(wrapper.text()).toContain('2 bonnes réponses sur 3 (67 %)')
     expect(wrapper.text()).toContain('Réussi')
-    expect(wrapper.findAll('ol li strong').map((element) => element.text())).toEqual(['— Juste', '— À revoir', '— Juste'])
+    expect(wrapper.findAll('ol li strong').map(element => element.text())).toEqual(['— Juste', '— À revoir', '— Juste'])
     expect(await violationsAccessibilite(document.body)).toEqual([])
     await bouton(wrapper, 'Recommencer').trigger('click')
     await flushPromises()

@@ -18,28 +18,47 @@ export const useQuizStore = defineStore('quiz', () => {
   const juste = computed(() => estJuste(question.value, reponses.value[question.value.id] ?? []))
   const score = computed(() => calculerScore(quiz, reponses.value))
 
-  function commencer(): void {
+  function commencer (): void {
     etape.value = 'question'
     rang.value = 0
     reponses.value = {}
     corrigee.value = false
   }
 
-  function repondre(choix: string[]): void {
-    if (!corrigee.value) reponses.value = { ...reponses.value, [question.value.id]: choix }
+  function repondre (choix: string[]): void {
+    if (!corrigee.value) {
+      reponses.value = { ...reponses.value, [question.value.id]: choix }
+    }
   }
 
-  function corriger(): void {
+  function corriger (): void {
     corrigee.value = true
   }
 
-  function suivante(): void {
-    if (derniere.value) etape.value = 'resultat'
-    else rang.value++
+  function suivante (): void {
+    if (derniere.value) {
+      etape.value = 'resultat'
+    } else { rang.value++ }
     corrigee.value = false
   }
 
-  return { quiz, etape, rang, reponses, corrigee, question, derniere, juste, score, commencer, repondre, corriger, suivante }
+  return {
+    quiz,
+    etape,
+    rang,
+    reponses,
+    corrigee,
+    question,
+    derniere,
+    juste,
+    score,
+    commencer,
+    repondre,
+    corriger,
+    suivante,
+  }
 })
 
-if (import.meta.hot) import.meta.hot.accept(acceptHMRUpdate(useQuizStore, import.meta.hot))
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useQuizStore, import.meta.hot))
+}

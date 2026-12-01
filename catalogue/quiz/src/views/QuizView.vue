@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { storeToRefs } from 'pinia'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { bonnesReponses, estJuste } from '@/lib/quiz'
 import { useQuizStore } from '@/stores/quiz'
 
@@ -16,7 +16,7 @@ const etapeQuestion = useTemplateRef<HTMLElement>('etape-question')
 
 const etapes = computed(() => quiz.questions.map((_, numero) => `Question ${numero + 1}`))
 const options = computed(() =>
-  question.value.choix.map((possibilite) => ({
+  question.value.choix.map(possibilite => ({
     id: `choix-${question.value.id}-${possibilite.id}`,
     name: `question-${question.value.id}`,
     label: possibilite.texte,
@@ -26,7 +26,11 @@ const options = computed(() =>
 )
 const choixUnique = computed({
   get: () => reponses.value[question.value.id]?.[0],
-  set: (valeur: string | number | boolean | undefined) => magasin.repondre(valeur === undefined ? [] : [String(valeur)]),
+  set: (valeur: string | number | boolean | undefined) => magasin.repondre(valeur === undefined
+    ? []
+    : [
+        String(valeur),
+      ]),
 })
 const choixMultiples = computed({
   get: () => reponses.value[question.value.id] ?? [],
@@ -37,14 +41,18 @@ const choixMultiples = computed({
 watch([etape, rang], async () => {
   erreur.value = ''
   await nextTick()
-  const titre = etape.value === 'question' ? etapeQuestion.value?.querySelector<HTMLElement>('h2') : titreEtape.value
+  const titre = etape.value === 'question'
+    ? etapeQuestion.value?.querySelector<HTMLElement>('h2')
+    : titreEtape.value
   titre?.setAttribute('tabindex', '-1')
   titre?.focus()
 })
 
-async function valider(): Promise<void> {
+async function valider (): Promise<void> {
   if ((reponses.value[question.value.id] ?? []).length === 0) {
-    erreur.value = question.value.type === 'multiple' ? 'Cochez au moins une réponse' : 'Choisissez une réponse'
+    erreur.value = question.value.type === 'multiple'
+      ? 'Cochez au moins une réponse'
+      : 'Choisissez une réponse'
     return
   }
   erreur.value = ''
@@ -58,7 +66,9 @@ async function valider(): Promise<void> {
   <h1>{{ quiz.titre }}</h1>
 
   <section v-if="etape === 'accueil'" aria-labelledby="titre-accueil">
-    <h2 id="titre-accueil" ref="titre-etape" tabindex="-1" class="fr-h4">Avant de commencer</h2>
+    <h2 id="titre-accueil" ref="titre-etape" tabindex="-1" class="fr-h4">
+      Avant de commencer
+    </h2>
     <p>{{ quiz.introduction }}</p>
     <p>
       {{ quiz.questions.length }} questions. Il faut {{ quiz.seuilReussite }} % de bonnes réponses pour
@@ -104,13 +114,17 @@ async function valider(): Promise<void> {
   </section>
 
   <section v-else aria-labelledby="titre-resultat">
-    <h2 id="titre-resultat" ref="titre-etape" tabindex="-1" class="fr-h4">Votre résultat</h2>
+    <h2 id="titre-resultat" ref="titre-etape" tabindex="-1" class="fr-h4">
+      Votre résultat
+    </h2>
     <DsfrAlert
       :type="score.reussi ? 'success' : 'warning'"
       :title="`${score.justes} bonne${score.justes > 1 ? 's' : ''} réponse${score.justes > 1 ? 's' : ''} sur ${score.total} (${score.pourcentage} %)`"
       :description="score.reussi ? 'Réussi : bravo !' : `Pas encore : il faut ${quiz.seuilReussite} % de bonnes réponses. Vous pouvez recommencer.`"
     />
-    <h3 class="fr-h6 fr-mt-3w">Récapitulatif</h3>
+    <h3 class="fr-h6 fr-mt-3w">
+      Récapitulatif
+    </h3>
     <ol>
       <li v-for="questionPosee in quiz.questions" :key="questionPosee.id" class="fr-mb-2w">
         <p class="fr-mb-1v">
