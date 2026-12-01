@@ -10,7 +10,9 @@ def compte_apercu() -> tuple[str, str] | None:
     fichier = settings.FICHIER_COMPTE_APERCU
     if not settings.DEBUG or not fichier.is_file():
         return None
-    identifiant, _, mot_de_passe = fichier.read_text(encoding="utf-8").strip().partition(":")
+    identifiant, _, mot_de_passe = (
+        fichier.read_text(encoding="utf-8").strip().partition(":")
+    )
     return identifiant, mot_de_passe
 
 

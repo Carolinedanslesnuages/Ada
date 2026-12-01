@@ -11,7 +11,7 @@ Objectif : __OBJECTIF__
 - Python 3.13, Django. Réglages dans `projet/settings.py` (lus dans l'environnement, jamais de
   secret) ; une application métier `gestion/` (`models.py`, `admin.py`, `views.py`).
 - **Une donnée = un modèle** (`gestion/models.py`), libellés en français (`verbose_name`).
-  **Toute évolution d'un modèle = une migration** (`python manage.py makemigrations`), relue avant
+  **Toute évolution d'un modèle = une migration** (`uv run python manage.py makemigrations`), relue avant
   fusion et signalée pour relecture ; ne jamais modifier une migration déjà fusionnée. La CI
   échoue si un modèle change sans migration.
 - **Écrans de gestion** : l'administration de Django (`gestion/admin.py` : colonnes, filtres,
@@ -22,8 +22,9 @@ Objectif : __OBJECTIF__
 - Types partout : mypy en mode strict (django-stubs), la CI échoue sinon. Lint et format : ruff.
 - Tout critère d'acceptation se traduit par au moins un test (`gestion/tests/test_<sujet>.py`,
   `django.test.TestCase`), écrans d'administration compris (client de test, `force_login`).
-- Dépendances : versions figées dans `requirements.txt` (application) et `requirements-dev.txt`
-  (outils) ; une nouvelle dépendance est justifiée dans la fiche.
+- Dépendances : **uv** (conventions de la Fabrique numérique). Versions exactes dans `pyproject.toml`
+  (application et groupe `dev`), verrou `uv.lock` ; `uv add <paquet>==<version>` ajoute une dépendance
+  (jamais `pip install`) ; une nouvelle dépendance est justifiée dans la fiche.
 
 ## Accessibilité (RGAA)
 Pages dédiées : `lang="fr"`, un titre de page explicite, un seul `h1`, titres sans saut de niveau,
@@ -45,13 +46,14 @@ L'administration de Django (`/admin/`) a deux défauts connus, dans ses gabarits
 ## Commandes
 | Action | Commande |
 |---|---|
-| Environnement | `python3.13 -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt` |
-| Base | `python manage.py migrate` (SQLite en local ; PostgreSQL si `DATABASE_URL`) |
-| Lancer | `python manage.py runserver` (administration : `/admin/`) |
-| Tests | `python manage.py test` |
-| Lint et format | `ruff check . && ruff format --check .` |
-| Types | `mypy` |
-| Migrations à jour | `python manage.py makemigrations --check --dry-run` |
+| Environnement | `uv sync` |
+| Base | `uv run python manage.py migrate` (SQLite en local ; PostgreSQL si `DATABASE_URL`) |
+| Lancer | `uv run python manage.py runserver` (administration : `/admin/`) |
+| Tests | `uv run python manage.py test` |
+| Lint et format | `uv run ruff check . && uv run ruff format --check .` |
+| Corriger le style | `uv run ruff check --fix . && uv run ruff format .` |
+| Types | `uv run mypy` |
+| Migrations à jour | `uv run python manage.py makemigrations --check --dry-run` |
 
 ## Messages de commit (release-please)
 Conventional Commits, versions SemVer calculées par release-please (jamais à la main) :

@@ -14,7 +14,9 @@ class Demande(models.Model):
 
     titre = models.CharField("titre", max_length=200)
     demandeur = models.CharField("demandeur", max_length=120)
-    statut = models.CharField("statut", max_length=20, choices=Statut.choices, default=Statut.NOUVELLE)
+    statut = models.CharField(
+        "statut", max_length=20, choices=Statut.choices, default=Statut.NOUVELLE
+    )
     creee_le = models.DateTimeField("créée le", auto_now_add=True)
 
     class Meta:

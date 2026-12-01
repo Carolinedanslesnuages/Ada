@@ -23,15 +23,17 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
-          cache: pip
-          cache-dependency-path: requirements-dev.txt
-      - run: pip install -r requirements-dev.txt
-      - run: ruff check .
-      - run: ruff format --check .
-      - run: mypy
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.8'
+          enable-cache: false
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
       - name: Migrations à jour (aucun modèle modifié sans migration)
-        run: python manage.py makemigrations --check --dry-run
-      - run: python manage.py test
+        run: uv run python manage.py makemigrations --check --dry-run
+      - run: uv run python manage.py test
 
   accessibilite:
     name: Accessibilité RGAA (pages construites)
@@ -44,12 +46,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
-      - run: pip install -r requirements.txt
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.8'
+          enable-cache: false
+      - run: uv sync --frozen --no-dev
       # Pages rendues par le serveur : l'application tourne le temps de la vérification.
       - name: Application lancée
         run: |
-          python manage.py migrate --verbosity 0
-          python manage.py runserver 8000 > /dev/null 2>&1 &
+          uv run python manage.py migrate --verbosity 0
+          uv run python manage.py runserver 8000 > /dev/null 2>&1 &
           for _ in $(seq 1 30); do curl -sf http://localhost:8000/ > /dev/null && exit 0; sleep 1; done
           exit 1
       # Lien d'évitement, focus visible, 320 px, zoom, espacement du texte, axe-core : chaque constat

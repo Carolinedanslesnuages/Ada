@@ -15,7 +15,9 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or secrets.token_urlsafe(50)
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*" if DEBUG else "").split(",")
 CSRF_TRUSTED_ORIGINS = [
-    origine for origine in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if origine
+    origine
+    for origine in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origine
 ]
 
 INSTALLED_APPS = [
@@ -63,7 +65,10 @@ def base_de_donnees(adresse: str | None) -> dict[str, object]:
     sinon SQLite dans `donnees/`."""
     if not adresse:
         (RACINE / "donnees").mkdir(exist_ok=True)
-        return {"ENGINE": "django.db.backends.sqlite3", "NAME": RACINE / "donnees" / "base.sqlite3"}
+        return {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": RACINE / "donnees" / "base.sqlite3",
+        }
     morceaux = urlsplit(adresse)
     return {
         "ENGINE": "django.db.backends.postgresql",
@@ -79,7 +84,9 @@ DATABASES = {"default": base_de_donnees(os.environ.get("DATABASE_URL"))}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
+    },
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},

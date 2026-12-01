@@ -7,7 +7,6 @@
     "AGENTS.md",
     "docs/adr/0001-choix-de-la-stack.md",
     "docs/adr/README.md",
-    "pyproject.toml",
     "projet/__init__.py",
     "projet/settings.py",
     "projet/urls.py",
